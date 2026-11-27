@@ -1,0 +1,118 @@
+- title: High-Entropy Tokens as Failure Points in Vision-Language Models
+  venue: WACV
+  year: 2027
+  authors:
+  - Mengqi He
+  - Xinyu Tian
+  - Xin Shen
+  - Jinhong Ni
+  - Shu Zou
+  - Zhaoyuan Yang
+  - Jing Zhang
+  url: https://arxiv.org/abs/2512.21815
+  source: Preprint
+  role: first
+  note: Accepted
+  note_url: https://wacv.thecvf.com/Conferences/2027/AcceptedPapers
+  figure: /assets/token-alignment.webp
+- title: 'Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization'
+  venue: TMLR
+  year: 2026
+  authors:
+  - Mengqi He
+  - Xinyu Tian
+  - Xin Shen
+  - Shu Zou
+  - Jinhong Ni
+  - Zhaoyuan Yang
+  - Weikang Li
+  - Xuesong Li
+  - Jing Zhang
+  url: https://openreview.net/forum?id=dfX4zpagYF
+  source: OpenReview
+  role: first
+- title: Efficient Ensemble Attack for Semantic Segmentation
+  venue: DICTA
+  year: 2026
+  authors:
+  - Mengqi He
+  - Jing Zhang
+  url: https://arxiv.org/abs/2607.27465
+  source: Preprint
+  role: first
+  note: Accepted · Oral & poster
+  note_url: https://dicta2026.dictaconference.org/technical-program.html
+- title: 'All Roads Lead to Rome: Incentivizing Divergent Thinking in Vision-Language Models'
+  venue: CVPR
+  year: 2026
+  authors:
+  - Xinyu Tian
+  - Shu Zou
+  - Zhaoyuan Yang
+  - Mengqi He
+  - Peter Tu
+  - Jing Zhang
+  url: https://openaccess.thecvf.com/content/CVPR2026/html/Tian_All_Roads_Lead_to_Rome_Incentivizing_Divergent_Thinking_in_Vision-Language_CVPR_2026_paper.html
+  source: Proceedings
+  role: co
+  note: Highlight
+- title: More Thought, Less Accuracy? On the Dual Nature of Reasoning in Vision-Language Models
+  venue: ICLR
+  year: 2026
+  authors:
+  - Xinyu Tian
+  - Shu Zou
+  - Zhaoyuan Yang
+  - Mengqi He
+  - Fabian Waschkowski
+  - Lukas Wesemann
+  - Peter Tu
+  - Jing Zhang
+  url: https://openreview.net/forum?id=XpL5eqjCjF
+  source: OpenReview
+  role: co
+- title: A Physical Attack for Segmentation-Based Visual Foundation Models
+  venue: IJCNN
+  year: 2025
+  authors:
+  - Mengqi He
+  - Jinhong Ni
+  - Zhaoyuan Yang
+  - Yiwei Fu
+  - John Karigiannis
+  - Jing Zhang
+  url: https://doi.org/10.1109/IJCNN64981.2025.11228187
+  source: Proceedings
+  role: first
+- title: 'Black Sheep in the Herd: Playing with Spuriously Correlated Attributes for Vision-Language Recognition'
+  venue: ICLR
+  year: 2025
+  authors:
+  - Xinyu Tian
+  - Shu Zou
+  - Zhaoyuan Yang
+  - Mengqi He
+  - Jing Zhang
+  url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/530eb593743559fa3c926a1fc1f520e9-Abstract-Conference.html
+  source: Proceedings
+  role: co
+- title: Transferable Attacks for Semantic Segmentation
+  venue: ADC
+  year: 2024
+  authors:
+  - Mengqi He
+  - Jing Zhang
+  - Xin Yu
+  url: https://doi.org/10.1007/978-981-96-1242-0_28
+  source: Proceedings
+  role: first
+- title: Weakly Supervised Semantic and Attentive Data Mixing Augmentation for Fine-Grained Visual Categorization
+  venue: IEEE Access
+  year: 2022
+  authors:
+  - Mengqi He
+  - Qilong Cheng
+  - Guanqiu Qi
+  url: https://doi.org/10.1109/ACCESS.2022.3163302
+  source: Journal article
+  role: first
