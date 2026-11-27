@@ -8,6 +8,7 @@ baseurl: "/mengqi-he"
 repository: "u6630774/mengqi-he"
 
 author:
+  avatar: "mengqi-he.jpg"
   name: "Mengqi He (何孟祁)"
   bio: "PhD student in Computer Science"
   location: "Australia"
