@@ -12,8 +12,8 @@
       {% assign avatar_url = author.avatar %}
       {% unless avatar_url contains "://" %}{% assign avatar_url = avatar_url | prepend: "/images/" | prepend: base_path %}{% endunless %}
       <span class="author__avatar-frame">
-        <span class="author__avatar-crop">
-          <img src="{{ avatar_url | escape }}" alt="{{ author.name | escape }}">
+        <span class="author__avatar-crop{% if author.avatar_crop == 'sticker' %} author__avatar-crop--sticker{% endif %}">
+          <img src="{{ avatar_url | escape }}" alt="{{ author.avatar_alt | default: author.name | escape }}">
         </span>
       </span>
     {% elsif author.avatar contains "://" %}

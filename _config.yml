@@ -8,8 +8,9 @@ baseurl: "/mengqi-he"
 repository: "u6630774/mengqi-he"
 
 author:
-  avatar: "mengqi-he-yanhuachi-stone-rail.jpg"
-  avatar_crop: true
+  avatar: "tiaogoose-bang.png"
+  avatar_crop: "sticker"
+  avatar_alt: "TIAOGOOSE giving two thumbs up"
   name: "Mengqi He (何孟祁)"
   bio: "PhD candidate in Computer Science"
   internship: "MLE PhD Intern · TikTok Sydney"
