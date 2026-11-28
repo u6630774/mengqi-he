@@ -9,6 +9,7 @@ repository: "u6630774/mengqi-he"
 
 author:
   avatar: "mengqi-he-kunming-lake.jpg"
+  avatar_crop: true
   name: "Mengqi He (何孟祁)"
   bio: "PhD student in Computer Science"
   location: "Australia"
