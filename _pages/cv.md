@@ -9,7 +9,7 @@ title: "CV"
 ## Education
 
 **Australian National University** · 2022–present  
-PhD student, School of Computing. My supervisor is [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/).
+PhD candidate, School of Computing. My supervisor is [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/).
 
 ## Experience
 
