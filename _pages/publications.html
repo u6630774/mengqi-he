@@ -24,7 +24,9 @@ permalink: /publications/
       <h3 class="archive__item-title" itemprop="headline"><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h3>
       <p class="archive__item-excerpt">
         {% for author in paper.authors %}{% if author == site.name %}<strong>{{ author }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}<br>
-        {% include paper-metadata.html paper=paper %}<br>
+        <span class="paper-venue">{{ paper.venue | escape }} {{ paper.year }}</span> ·
+        <span class="paper-status">{% if paper.status_url %}<a href="{{ paper.status_url | escape }}">{{ paper.status | escape }}</a>{% else %}{{ paper.status | escape }}{% endif %}</span>
+        {%- if paper.note %} · <span class="paper-note">{% if paper.note_url %}<a href="{{ paper.note_url | escape }}">{{ paper.note | escape }}</a>{% else %}{{ paper.note | escape }}{% endif %}</span>{% endif %}<br>
         <a href="{{ paper.url | escape }}">{{ paper.source }}</a>{% if paper.figure %} · <a href="{{ paper.figure | relative_url }}">Token alignment figure</a>{% endif %}
       </p>
     </article>
