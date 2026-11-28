@@ -130,11 +130,12 @@
 }
 
 .author__avatar-crop--sticker {
-  background-color: #1e1f1f;
+  background-color: #fff;
 
   img {
-    // Center the sticker inside the circle and leave the chat label below it.
-    transform: translateY(4%);
+    // Keep the sticker and its lettering clear of the circular edge.
+    transform: scale(0.92);
+    transform-origin: center;
   }
 }
 
