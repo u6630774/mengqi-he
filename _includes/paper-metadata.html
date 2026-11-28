@@ -1,0 +1,6 @@
+{%- assign paper = include.paper -%}
+{%- assign status = include.status | default: paper.status -%}
+<span class="paper-venue">{{ paper.venue | escape }} {{ paper.year }}</span> ·
+<span class="paper-role">{% if paper.role == "first" %}First author{% else %}Co-author{% endif %}</span> ·
+<span class="paper-status">{% if paper.status_url %}<a href="{{ paper.status_url | escape }}">{{ status | escape }}</a>{% else %}{{ status | escape }}{% endif %}</span>
+{%- if paper.note %} · <span class="paper-note">{% if paper.note_url %}<a href="{{ paper.note_url | escape }}">{{ paper.note | escape }}</a>{% else %}{{ paper.note | escape }}{% endif %}</span>{% endif -%}

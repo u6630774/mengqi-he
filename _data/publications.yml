@@ -1,6 +1,8 @@
 - title: High-Entropy Tokens as Failure Points in Vision-Language Models
   venue: WACV
   year: 2027
+  timeline_date: "2026-10"
+  status: Accepted
   authors:
   - Mengqi He
   - Xinyu Tian
@@ -12,12 +14,13 @@
   url: https://arxiv.org/abs/2512.21815
   source: Preprint
   role: first
-  note: Accepted
-  note_url: https://wacv.thecvf.com/Conferences/2027/AcceptedPapers
+  status_url: https://wacv.thecvf.com/Conferences/2027/AcceptedPapers
   figure: /assets/token-alignment.webp
 - title: 'Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization'
   venue: TMLR
   year: 2026
+  timeline_date: "2026-08"
+  status: Published
   authors:
   - Mengqi He
   - Xinyu Tian
@@ -34,17 +37,22 @@
 - title: Efficient Ensemble Attack for Semantic Segmentation
   venue: DICTA
   year: 2026
+  timeline_date: "2026-11"
+  status: Accepted
   authors:
   - Mengqi He
   - Jing Zhang
   url: https://arxiv.org/abs/2607.27465
   source: Preprint
   role: first
-  note: Accepted · Oral & poster
+  note: Oral & Poster
   note_url: https://dicta2026.dictaconference.org/technical-program.html
 - title: 'All Roads Lead to Rome: Incentivizing Divergent Thinking in Vision-Language Models'
   venue: CVPR
   year: 2026
+  timeline_date: "2026-02"
+  status: Published
+  timeline_status: Accepted
   authors:
   - Xinyu Tian
   - Shu Zou
@@ -59,6 +67,9 @@
 - title: More Thought, Less Accuracy? On the Dual Nature of Reasoning in Vision-Language Models
   venue: ICLR
   year: 2026
+  timeline_date: "2026-01"
+  status: Published
+  timeline_status: Accepted
   authors:
   - Xinyu Tian
   - Shu Zou
@@ -74,6 +85,8 @@
 - title: A Physical Attack for Segmentation-Based Visual Foundation Models
   venue: IJCNN
   year: 2025
+  timeline_date: "2025-06"
+  status: Published
   authors:
   - Mengqi He
   - Jinhong Ni
@@ -87,6 +100,9 @@
 - title: 'Black Sheep in the Herd: Playing with Spuriously Correlated Attributes for Vision-Language Recognition'
   venue: ICLR
   year: 2025
+  timeline_date: "2025-02"
+  status: Published
+  timeline_status: Accepted
   authors:
   - Xinyu Tian
   - Shu Zou
@@ -99,6 +115,8 @@
 - title: Transferable Attacks for Semantic Segmentation
   venue: ADC
   year: 2024
+  timeline_date: "2024-12"
+  status: Published
   authors:
   - Mengqi He
   - Jing Zhang
@@ -109,6 +127,8 @@
 - title: Weakly Supervised Semantic and Attentive Data Mixing Augmentation for Fine-Grained Visual Categorization
   venue: IEEE Access
   year: 2022
+  timeline_date: "2022-03"
+  status: Published
   authors:
   - Mengqi He
   - Qilong Cheng
