@@ -8,14 +8,45 @@ title: "CV"
 
 ## Education
 
-**Australian National University** · 2022–present  
-PhD candidate, School of Computing. My supervisor is [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/).
+**Australian National University** · August 2022–present<br>
+PhD candidate, School of Computing. I study multimodal AI safety and adversarial robustness under the supervision of [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/).
 
-## Experience
+**Australian National University** · July 2018–July 2022<br>
+Bachelor of Advanced Computing (Honours), Machine Learning.
 
-**TikTok, Sydney** · November 2026–present  
+## Internships & Projects
+
+**TikTok, Sydney** · November 2026–present<br>
 Machine Learning Engineer Intern, Trust & Safety Engineering.
+
+**University of Chinese Academy of Sciences, Beijing** · 2020–2021<br>
+Algorithm Developer Intern, Aero UAV Group. Worked on UAV perception and control, including AprilTag localisation, stereo vision and obstacle avoidance.
+
+**JD.com, Beijing** · 2019–2020<br>
+Product Operation Intern. Used SQL and machine learning to analyse traffic allocation and campaign performance.
+
+**PwC × ANU TechLauncher, Canberra** · 2020<br>
+Student Software Developer, COMP3500 industry project. Worked on localisation for assistive technology using YOLOv5, DeepSORT and Kalman-filtered GNSS.
 
 ## Publications
 
-The [publication list]({{ '/publications/' | relative_url }}) includes authors, venues and links to each paper.
+See the [full publication list]({{ '/publications/' | relative_url }}) for papers, authors and venues.
+
+### Preprint
+
+Mengqi He, Jing Zhang and Wenxin Yu. *Salient Object Detection via Bounding-box Supervision*. [arXiv, 2022](https://arxiv.org/abs/2205.05245).
+
+## Working Papers
+
+- *StageBreak: Diagnosing Stage-Selective Safety Failures in Multimodal Language Models*. Under review at CVPR 2027.
+- *One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates* (UniCal). Under review at ICLR 2027.
+- *PhysicalAWM*. In preparation. This project studies physical-law failures in video world models through selective removal of training data.
+
+## Awards & Competitions
+
+- **Silver medal**, Kaggle Mechanisms of Action (MoA) Prediction, 2020. Ranked 111th of 4,373 teams.
+- **Bronze medal**, Kaggle M5 Forecasting – Accuracy, 2020. Ranked 490th of 5,558 teams.
+
+## Technical Skills
+
+Python (PyTorch), C++, Java, JavaScript/TypeScript, SQL, Haskell and Ada.
