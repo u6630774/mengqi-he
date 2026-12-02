@@ -9,7 +9,7 @@ title: "CV"
 ## Education
 
 **Australian National University** · August 2022–present<br>
-PhD candidate, School of Computing. I study multimodal AI safety and adversarial robustness under the supervision of [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/).
+PhD candidate in Computer Science, supervised by [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/).
 
 **Australian National University** · July 2018–July 2022<br>
 Bachelor of Advanced Computing (Honours), Machine Learning.
@@ -27,6 +27,10 @@ Product Operation Intern. Used SQL and machine learning to analyse traffic alloc
 
 **PwC × ANU TechLauncher, Canberra** · 2020<br>
 Student Software Developer, COMP3500 industry project. Worked on localisation for assistive technology using YOLOv5, DeepSORT and Kalman-filtered GNSS.
+
+## Teaching
+
+- [Computer Vision](https://programsandcourses.anu.edu.au/2026/course/comp4528) (COMP4528/COMP6528), Australian National University · Marker, Semester 1, 2026
 
 ## Publications
 
