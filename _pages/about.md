@@ -5,7 +5,7 @@ title: "About Me"
 
 I am a PhD candidate in computer science at the [Australian National University](https://comp.anu.edu.au/people/mengqi-he/), supervised by [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/). I also completed my Bachelor of Advanced Computing (Honours) at ANU. I am currently a machine learning engineer intern with TikTok’s Trust & Safety Engineering team in Sydney.
 
-My earlier work examined adversarial attacks on semantic segmentation models in digital and physical settings. I now study the safety of vision–language models, particularly when their safeguards fail during generation and whether the same attacks transfer across models.
+I study adversarial attacks on vision and vision–language models. My current work examines how high-entropy decoding steps contribute to semantic drift under visual perturbations, and how the choice of attack objective affects whether an image-based jailbreak transfers across models. My earlier work focused on transfer-based attacks on semantic segmentation and physical adversarial patches for segmentation foundation models.
 
 [Mengqi.He@anu.edu.au](mailto:Mengqi.He@anu.edu.au)
 
