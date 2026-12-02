@@ -3,7 +3,9 @@ permalink: /
 title: "About Me"
 ---
 
-I am a PhD candidate at the [Australian National University](https://comp.anu.edu.au/people/mengqi-he/), where I study the safety and robustness of vision–language models with [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/). I am also a machine learning intern with TikTok’s Trust & Safety Engineering team in Sydney.
+I am a PhD candidate in computer science at the [Australian National University](https://comp.anu.edu.au/people/mengqi-he/), supervised by [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/). I also completed my Bachelor of Advanced Computing (Honours) at ANU. I am currently a machine learning engineer intern with TikTok’s Trust & Safety Engineering team in Sydney.
+
+My earlier work examined adversarial attacks on semantic segmentation models in digital and physical settings. I now study the safety of vision–language models, particularly when their safeguards fail during generation and whether the same attacks transfer across models.
 
 [Mengqi.He@anu.edu.au](mailto:Mengqi.He@anu.edu.au)
 
