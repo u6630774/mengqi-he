@@ -30,7 +30,7 @@ Student Software Developer, COMP3500 industry project. Worked on localisation fo
 
 ## Teaching
 
-- [Computer Vision](https://programsandcourses.anu.edu.au/2026/course/comp4528) (COMP4528/COMP6528), Australian National University · Marker, Semester 1, 2026
+- [Computer Vision](https://programsandcourses.anu.edu.au/2026/course/comp4528) (COMP4528/COMP6528), Australian National University, Semester 1, 2026. Taught classes and marked assessments.
 
 ## Publications
 
