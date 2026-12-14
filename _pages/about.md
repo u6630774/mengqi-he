@@ -5,7 +5,7 @@ title: "About Me"
 
 I am a PhD candidate in computer science at the [Australian National University](https://comp.anu.edu.au/people/mengqi-he/), supervised by [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/). I also completed my Bachelor of Advanced Computing (Honours) at ANU. I am currently a machine learning engineer intern with TikTok’s Trust & Safety Engineering team in Sydney.
 
-I work on adversarial machine learning. My current research focuses on the safety of vision–language models.
+My research focuses on adversarial machine learning, the safety and robustness of multimodal foundation models, and physical consistency in world models.
 
 [Mengqi.He@anu.edu.au](mailto:Mengqi.He@anu.edu.au)
 
@@ -25,3 +25,10 @@ I work on adversarial machine learning. My current research focuses on the safet
 ## Teaching
 
 - [Computer Vision](https://programsandcourses.anu.edu.au/2026/course/comp4528) (COMP4528/COMP6528), Australian National University · Tutor, Semester 1, 2026
+
+## Academic Service
+
+**Conference reviewer**
+
+- 2027 · ICLR, WACV
+- 2026 · NeurIPS, ECCV
