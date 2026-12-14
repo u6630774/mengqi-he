@@ -1,3 +1,37 @@
 <link rel="icon" href="{{ '/images/site-logo.png' | relative_url }}" type="image/png" sizes="96x96">
 <link rel="stylesheet" href="{{ '/assets/css/academicons.css' | relative_url }}">
 <meta name="theme-color" content="#ffffff">
+
+{% if page.url == '/' %}
+  {% assign profile_url = '/' | absolute_url %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": {{ profile_url | jsonify }},
+    "mainEntity": {
+      "@type": "Person",
+      "@id": {{ profile_url | append: "#person" | jsonify }},
+      "name": {{ site.name | jsonify }},
+      "alternateName": "何孟祁",
+      "url": {{ profile_url | jsonify }},
+      "description": {{ page.excerpt | jsonify }},
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": {{ site.author.employer | jsonify }},
+        "alternateName": "ANU"
+      },
+      "jobTitle": "Machine Learning Engineer Intern",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "TikTok"
+      },
+      "sameAs": [
+        "https://comp.anu.edu.au/people/mengqi-he/",
+        {{ site.author.linkedin | prepend: "https://www.linkedin.com/in/" | append: "/" | jsonify }},
+        {{ site.author.googlescholar | jsonify }}
+      ]
+    }
+  }
+  </script>
+{% endif %}

@@ -1,6 +1,9 @@
 ---
 permalink: /
 title: "About Me"
+excerpt: >-
+  Mengqi He (何孟祁) is a PhD candidate at the Australian National University and a Machine Learning Engineer Intern at TikTok Trust & Safety in Sydney.
+  His research focuses on multimodal AI safety, adversarial robustness and physical consistency in world models.
 ---
 
 I am a PhD candidate in computer science at the [Australian National University](https://comp.anu.edu.au/people/mengqi-he/), supervised by [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/). I also completed my Bachelor of Advanced Computing (Honours) at ANU. I am currently a machine learning engineer intern with TikTok’s Trust & Safety Engineering team in Sydney.
