@@ -2,6 +2,8 @@
 layout: archive
 permalink: /cv/
 title: "CV"
+excerpt: >-
+  Mengqi He (何孟祁) is a PhD candidate at ANU and a machine learning engineer intern at TikTok in Sydney. View his research, teaching and industry experience.
 ---
 
 [Download my CV (PDF)]({{ '/files/Mengqi-He-CV.pdf' | relative_url }})
@@ -42,8 +44,8 @@ Mengqi He, Jing Zhang and Wenxin Yu. *Salient Object Detection via Bounding-box 
 
 ## Working Papers
 
-- *StageBreak: Diagnosing Stage-Selective Safety Failures in Multimodal Language Models*. Under review at CVPR 2027.
-- *One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates* (UniCal). Under review at ICLR 2027.
+- *StageBreak: Diagnosing Stage-Selective Safety Failures in Multimodal Language Models*. Working Paper.
+- *One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates* (UniCal). Working Paper.
 - *PhysicalAWM*. In preparation. This project studies physical-law failures in video world models through selective removal of training data.
 
 ## Awards & Competitions
