@@ -1,3 +1,21 @@
+- title: 'One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates'
+  venue: ICLR
+  year: 2027
+  timeline_date: "2026-12"
+  status: Accepted
+  authors:
+  - Mengqi He
+  - Xin Shen
+  - Xinyu Tian
+  - Shu Zou
+  - Jinhong Ni
+  - Linwei Zhang
+  - Zhaoyuan Yang
+  - Xuesong Li
+  - Jing Zhang
+  url: https://openreview.net/forum?id=XCj6DK0V7q
+  source: OpenReview
+  role: first
 - title: High-Entropy Tokens as Failure Points in Vision-Language Models
   venue: WACV
   year: 2027
