@@ -9,9 +9,9 @@ permalink: /publications/
 <p id="authorship-filter" hidden>
   <label for="authorship">Show</label>
   <select id="authorship">
-    <option value="all">All publications</option>
-    <option value="first">First-author papers</option>
-    <option value="co">Co-authored papers</option>
+    <option value="all">All peer-reviewed papers ({{ site.data.publications | size }})</option>
+    <option value="first">First-author papers ({{ site.data.publications | where: "role", "first" | size }})</option>
+    <option value="co">Co-authored papers ({{ site.data.publications | where: "role", "co" | size }})</option>
   </select>
   <span role="status" class="sr-only"></span>
 </p>
