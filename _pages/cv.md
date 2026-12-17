@@ -38,6 +38,8 @@ Student Software Developer, COMP3500 industry project. Worked on localisation fo
 
 See the [full publication list]({{ '/publications/' | relative_url }}) for papers, authors and venues.
 
+- [One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates](https://openreview.net/forum?id=XCj6DK0V7q) (UniCal). **ICLR 2027**, accepted. First author.
+
 ### Preprint
 
 Mengqi He, Jing Zhang and Wenxin Yu. *Salient Object Detection via Bounding-box Supervision*. [arXiv, 2022](https://arxiv.org/abs/2205.05245).
@@ -45,7 +47,6 @@ Mengqi He, Jing Zhang and Wenxin Yu. *Salient Object Detection via Bounding-box 
 ## Working Papers
 
 - *StageBreak: Diagnosing Stage-Selective Safety Failures in Multimodal Language Models*. Working Paper.
-- *One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates* (UniCal). Working Paper.
 - *PhysicalAWM*. In preparation. This project studies physical-law failures in video world models through selective removal of training data.
 
 ## Awards & Competitions
