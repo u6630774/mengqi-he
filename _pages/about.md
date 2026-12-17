@@ -41,5 +41,7 @@ My research focuses on adversarial machine learning, the safety and robustness o
 
 **Conference reviewer**
 
-- 2027 · ICLR, WACV
-- 2026 · NeurIPS, ECCV
+- 2027 · CVPR, ICLR, WACV
+- 2026 · CVPR, NeurIPS, ECCV
+- 2025 · WACV
+- 2024 · ACM MM

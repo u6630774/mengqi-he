@@ -6,7 +6,7 @@ excerpt: >-
   Mengqi He (何孟祁) is a PhD candidate at ANU and a machine learning engineer intern at TikTok in Sydney. View his research, teaching and industry experience.
 ---
 
-[Download my CV (PDF)]({{ '/files/Mengqi-He-CV.pdf' | relative_url }}?v=cbaf6c8227)
+[Download my CV (PDF)]({{ '/files/Mengqi-He-CV.pdf' | relative_url }}?v=884a04bcc5)
 
 ## Education
 
@@ -33,6 +33,15 @@ Student Software Developer, COMP3500 industry project. Worked on localisation fo
 ## Teaching
 
 - [Computer Vision](https://programsandcourses.anu.edu.au/2026/course/comp4528) (COMP4528/COMP6528), Australian National University · Tutor, Semester 1, 2026
+
+## Academic Service
+
+**Conference reviewer**
+
+- 2027 · CVPR, ICLR, WACV
+- 2026 · CVPR, NeurIPS, ECCV
+- 2025 · WACV
+- 2024 · ACM MM
 
 ## Publications
 
