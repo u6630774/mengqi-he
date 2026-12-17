@@ -26,6 +26,11 @@ My research focuses on adversarial machine learning, the safety and robustness o
 
 [All publications]({{ '/publications/' | relative_url }})
 
+## Working Papers
+
+- *StageBreak: Diagnosing Stage-Selective Safety Failures in Multimodal Language Models*
+- *Beyond Correct Equations: Towards Physically Aligned World Models*
+
 ## Teaching
 
 - [Computer Vision](https://programsandcourses.anu.edu.au/2026/course/comp4528) (COMP4528/COMP6528), Australian National University · Tutor, Semester 1, 2026
