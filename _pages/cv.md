@@ -6,12 +6,12 @@ excerpt: >-
   Mengqi He (何孟祁) is a PhD candidate at ANU and a machine learning engineer intern at TikTok in Sydney. View his research, teaching and industry experience.
 ---
 
-[Download my CV (PDF)]({{ '/files/Mengqi-He-CV.pdf' | relative_url }})
+[Download my CV (PDF)]({{ '/files/Mengqi-He-CV.pdf' | relative_url }}?v=a1f59299cc)
 
 ## Education
 
 **Australian National University** · August 2022–present<br>
-PhD candidate in Computer Science, supervised by [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/).
+PhD candidate in Computer Science, supervised by [Jing Zhang](https://comp.anu.edu.au/people/jing-zhang/). My research focuses on multimodal AI safety, adversarial robustness and physical consistency in world models.
 
 **Australian National University** · July 2018–July 2022<br>
 Bachelor of Advanced Computing (Honours), Machine Learning.
@@ -19,7 +19,7 @@ Bachelor of Advanced Computing (Honours), Machine Learning.
 ## Internships & Projects
 
 **TikTok, Sydney** · November 2026–present<br>
-Machine Learning Engineer Intern, Trust & Safety Engineering.
+Machine Learning Engineer Intern (PhD), Trust & Safety Engineering. I work on post-training and evaluation of multimodal models for TikTok LIVE safety.
 
 **University of Chinese Academy of Sciences, Beijing** · 2020–2021<br>
 Algorithm Developer Intern, Aero UAV Group. Worked on UAV perception and control, including AprilTag localisation, stereo vision and obstacle avoidance.
