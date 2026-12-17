@@ -6,7 +6,7 @@ excerpt: >-
   Mengqi He (何孟祁) is a PhD candidate at ANU and a machine learning engineer intern at TikTok in Sydney. View his research, teaching and industry experience.
 ---
 
-[Download my CV (PDF)]({{ '/files/Mengqi-He-CV.pdf' | relative_url }}?v=01813c73f4)
+[Download my CV (PDF)]({{ '/files/Mengqi-He-CV.pdf' | relative_url }}?v=cbaf6c8227)
 
 ## Education
 
@@ -48,10 +48,9 @@ Mengqi He, Jing Zhang and Wenxin Yu. *Salient Object Detection via Bounding-box 
 ## Working Papers
 
 - *StageBreak: Diagnosing Stage-Selective Safety Failures in Multimodal Language Models*<br>
-  We test whether multimodal models first fail to recognise risk, lose an initial preference to refuse, or generate unsafe text later in the response.
+  **Mengqi He**, Xinyu Tian, Xin Shen, Shu Zou, Linwei Zhang, Jinhong Ni, Zhaoyuan Yang, Xuesong Li, Jing Zhang
 - *Beyond Correct Equations: Towards Physically Aligned World Models*<br>
-  **Mengqi He**, Xin Shen, Xinyu Tian, Shu Zou, Jinhong Ni, Linwei Zhang, Rui Shen, Zhaoyuan Yang, Xuesong Li, Jing Zhang<br>
-  We study why models can write the right equations yet answer the wrong question. Our goal is to extend this work on physical reasoning to predictions made by world models.
+  **Mengqi He**, Xin Shen, Xinyu Tian, Shu Zou, Jinhong Ni, Linwei Zhang, Rui Shen, Zhaoyuan Yang, Xuesong Li, Jing Zhang
 
 ## Awards & Competitions
 

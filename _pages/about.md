@@ -28,7 +28,8 @@ My research focuses on adversarial machine learning, the safety and robustness o
 
 ## Working Papers
 
-- *StageBreak: Diagnosing Stage-Selective Safety Failures in Multimodal Language Models*
+- *StageBreak: Diagnosing Stage-Selective Safety Failures in Multimodal Language Models*<br>
+  **Mengqi He**, Xinyu Tian, Xin Shen, Shu Zou, Linwei Zhang, Jinhong Ni, Zhaoyuan Yang, Xuesong Li, Jing Zhang
 - *Beyond Correct Equations: Towards Physically Aligned World Models*<br>
   **Mengqi He**, Xin Shen, Xinyu Tian, Shu Zou, Jinhong Ni, Linwei Zhang, Rui Shen, Zhaoyuan Yang, Xuesong Li, Jing Zhang
 
