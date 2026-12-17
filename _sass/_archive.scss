@@ -89,6 +89,11 @@
    List view
    ========================================================================== */
 
+// Keep empty years hidden despite the theme’s section display reset.
+.publication-year[hidden] {
+  display: none;
+}
+
 .list__item {
   @include breakpoint($medium) {
     padding-right: $right-sidebar-width-narrow;
