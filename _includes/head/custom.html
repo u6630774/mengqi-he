@@ -3,6 +3,9 @@
 <meta name="theme-color" content="#ffffff">
 
 {% if page.url == '/' %}
+  <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/' | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
   <meta name="google-site-verification" content="PGz_Nxe9KBY2rWTTpFDB9XxpsK3Wnpr8Vvz5SN72bHQ" />
   {% assign profile_url = '/' | absolute_url %}
   <script type="application/ld+json">

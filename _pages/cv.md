@@ -6,7 +6,7 @@ excerpt: >-
   Mengqi He (何孟祁) is a PhD candidate at ANU and a machine learning engineer intern at TikTok in Sydney. View his research, teaching, conference reviewing and industry experience.
 ---
 
-[Download my CV (PDF)]({{ '/files/Mengqi-He-CV.pdf' | relative_url }}?v=884a04bcc5)
+[Download my CV (PDF)]({{ '/files/Mengqi-He-CV.pdf' | relative_url }}?v=884a04bcc5) · [中文简历 (PDF)]({{ '/files/Mengqi-He-CV-ZH.pdf' | relative_url }})
 
 ## Education
 
