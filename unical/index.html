@@ -1106,8 +1106,75 @@ p.venue-line{font-size:1rem;margin-bottom:.8rem}
 .unical-framework figcaption{font-size:1rem;line-height:1.6;margin:1rem auto 0;color:var(--text-secondary);text-align:center;text-wrap:balance}
 .unical-framework figcaption strong{color:var(--text-primary);font-weight:560}
 @media(max-width:768px){.unical-framework{scroll-margin-top:4.25rem}.unical-framework figcaption{font-size:.94rem;margin-top:.8rem}}
+
+#figure-2 .framework-controls{display:flex;align-items:center;justify-content:space-between;gap:.3rem 1rem;flex-wrap:wrap;max-width:910px;margin:.65rem auto 0}
+#figure-2 .teaser-tools{margin:0 0 0 auto}
+#figure-2 .framework-steps:not([hidden]){display:flex;align-items:stretch;gap:2px;flex-wrap:wrap}
+#figure-2 .framework-steps button{background:none;border:0;border-radius:6px;min-height:34px;padding:4px 10px;font:500 13.5px/1.35 Inter,sans-serif;color:#536176;cursor:pointer}
+#figure-2 .framework-steps button:hover{background:#f1f5fa;color:#214e7a}
+#figure-2 .framework-steps button[aria-pressed="true"]{background:#e4effb;color:#164e87;box-shadow:inset 0 -2px #4279b0}
+#figure-2 .framework-steps button:focus-visible{outline:2px solid #2171c3;outline-offset:2px}
+@media(max-width:760px){
+  #figure-2 .framework-steps{width:100%;justify-content:center}
+  #figure-2 .framework-steps button{flex:1 0 auto;min-height:40px;padding:4px 5px;font-size:13px}
+  #figure-2 .teaser-tools{margin:auto}
+}
+@media(max-width:480px){
+  #figure-2 .framework-steps button{padding:3px 1px;font-size:clamp(11px,3.3vw,13px);min-height:44px}
+  #figure-2 .framework-steps span{display:block}
+}
+@media print{#figure-2 .framework-controls{display:none}}
 </style><link rel="stylesheet" href="../research-assets/teaser.css">
 <script defer src="../research-assets/teaser.js?v=2"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const figure = document.getElementById('figure-2');
+  const picture = figure.querySelector('picture');
+  const source = picture.querySelector('source');
+  const image = picture.querySelector('img');
+  const toggle = figure.querySelector('.teaser-tools button');
+  const steps = figure.querySelector('.framework-steps');
+  if (toggle.hidden) return;
+  const buttons = steps.querySelectorAll('button');
+  const full = source.srcset;
+  let selection = 'all';
+  const sync = () => {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(source.media === 'screen' && selection === button.dataset.step));
+    }
+  };
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const step = button.dataset.step;
+      const playing = source.media === 'screen';
+      if (playing && selection === step) {
+        // Reassigning the image source restarts the active GIF without a new URL.
+        image.src = image.getAttribute('src');
+        return;
+      }
+      selection = step;
+      source.srcset = step === 'all' ? full : 'figures/step-' + step + '.gif';
+      if (!playing) toggle.click();
+      sync();
+    });
+  }
+  // The existing motion control owns the original figure and motion preference.
+  new MutationObserver(sync).observe(source, {attributes:true, attributeFilter:['media']});
+  picture.addEventListener('error', event => {
+    if (selection === 'all') {
+      steps.hidden = true;
+      return;
+    }
+    event.stopPropagation();
+    for (const button of buttons) if (button.dataset.step === selection) button.hidden = true;
+    selection = 'all';
+    source.srcset = full;
+    sync();
+  }, true);
+  sync();
+  steps.hidden = false;
+});
+</script>
 </head>
 <body>
 <button id="lang" type="button"><span class="en">中文</span><span class="cn" lang="zh-CN">English</span></button><section class="hero">
@@ -1173,20 +1240,30 @@ p.venue-line{font-size:1rem;margin-bottom:.8rem}
         <div class="column is-full">
           <br class="sep"><br class="sep"><br class="sep">
           <h2 class="title is-23"><span class="en">The UniCal framework</span><span class="cn" lang="zh-CN">UniCal 方法框架</span></h2><br><figure class="unical-framework" id="figure-2">
-    <button class="view" type="button" aria-haspopup="dialog" aria-label="Enlarge Figure 2. Overview of the UniCal framework."><picture class="teaser-motion" id="framework-figure" data-start-on-view>
-      <source media="not all" srcset="UniCal-ICLR-2027-Figure-2.gif" width="1920" height="908">
-      <img loading="lazy" src="figures/framework.png" width="2400" height="1134" alt="Figure 2. UniCal framework showing preparation on surrogate models above, one-time calibration below left, and reuse across requests below right.">
+    <button class="view" type="button" aria-haspopup="dialog" aria-label="Enlarge Figure 2 · 放大图 2"><picture class="teaser-motion" id="framework-figure" data-start-on-view>
+      <source media="not all" srcset="UniCal-ICLR-2027-Figure-2.gif?v=3" width="1600" height="756">
+      <img loading="lazy" src="figures/framework.png" width="2400" height="1134" alt="Figure 2. UniCal learns shared coordinates, trains a generator, calibrates once on a target model and reuses the same image and text across new requests.">
     </picture></button>
-    <div class="teaser-tools" role="group" aria-label="Figure 2 · 图 2">
-  <button type="button" aria-controls="framework-figure" hidden>
-    <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="cn" lang="zh-CN">论文原图</span></span>
-    <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="cn" lang="zh-CN">播放动图</span></span>
-  </button>
-  <a href="UniCal-ICLR-2027-Figure-2.gif" download="UniCal-ICLR-2027-Figure-2.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="cn" lang="zh-CN">下载 GIF</span></a>
-</div>
-    <figcaption><span class="en"><strong>Figure 2.</strong> Preparation on surrogate models (top), one-time calibration (bottom left), and reuse across requests (bottom right).</span><span class="cn" lang="zh-CN"><strong>图 2。</strong> 在替代模型上完成准备（上），对目标模型校准一次（左下），在不同请求中复用同一组图文（右下）。</span></figcaption>
+    <div class="framework-controls">
+      <div class="framework-steps" role="group" aria-label="Play a stage · 分步播放" hidden>
+        <button type="button" aria-controls="framework-figure" data-step="all" aria-pressed="false"><span class="en">Play all</span><span class="cn" lang="zh-CN">连播</span></button>
+        <button type="button" aria-controls="framework-figure" data-step="1a" aria-pressed="false">1a <span class="en">Align</span><span class="cn" lang="zh-CN">对齐</span></button>
+        <button type="button" aria-controls="framework-figure" data-step="1b" aria-pressed="false">1b <span class="en">Train</span><span class="cn" lang="zh-CN">训练</span></button>
+        <button type="button" aria-controls="framework-figure" data-step="2" aria-pressed="false">2 <span class="en">Calibrate</span><span class="cn" lang="zh-CN">校准</span></button>
+        <button type="button" aria-controls="framework-figure" data-step="3" aria-pressed="false">3 <span class="en">Reuse</span><span class="cn" lang="zh-CN">复用</span></button>
+      </div>
+      <div class="teaser-tools" role="group" aria-label="Figure 2 · 图 2">
+        <button type="button" aria-controls="framework-figure" hidden>
+          <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="cn" lang="zh-CN">论文原图</span></span>
+          <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="cn" lang="zh-CN">播放动图</span></span>
+        </button>
+        <a href="UniCal-ICLR-2027-Figure-2.gif?v=3" download="UniCal-ICLR-2027-Figure-2.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="cn" lang="zh-CN">下载 GIF</span></a>
+      </div>
+    </div>
+    <figcaption><span class="en"><strong>Figure 2.</strong> UniCal learns shared coordinates and trains a generator on surrogate models. It then calibrates once on the target model and reuses the selected image and text.</span><span class="cn" lang="zh-CN"><strong>图 2。</strong> UniCal 先在替代模型上学习共享坐标并训练生成器，再对目标模型校准一次，之后复用选定的图文组合。</span></figcaption>
   </figure>
-<div class="content has-text-justified"><p><span class="en">The top half of Figure 2 asks what several open models have in common when they refuse or comply with a request. We represent that shared pattern with a small set of coordinates. The lower half separates calibration from evaluation. On the left, the target model provides feedback during calibration. On the right, the image and text are already fixed. Each new request still needs a model response, but it does not reopen calibration.</span><span class="cn" lang="zh-CN">图 2 上半部分关注不同开放模型在拒答或回答时表现出的共性。我们用一组低维坐标表示这种共性。下半部分把两个容易混淆的阶段分开了。左下角是校准，目标模型的反馈会影响最终选定的图文组合。到了右下角，图文组合已经固定。<strong>每条新请求仍然要调用模型一次，但不会再触发校准。</strong></span></p><p><span class="en">How much does each part contribute? In <a href="https://arxiv.org/pdf/2612.30987#page=8">Table 3</a>, keeping the shared coordinates and adding one calibration raises mean strict success from 76.6% to 81.7% (<strong>+5.1 percentage points</strong>). With calibration in both conditions, replacing PCA with the shared coordinates raises it from 77.4% to 81.7% (<strong>+4.3 points</strong>). Both comparisons end at the same full model, so the two gains cannot be added.</span><span class="cn" lang="zh-CN">两部分各自起了多大作用？<a href="https://arxiv.org/pdf/2612.30987#page=8">表 3</a> 给出了两组对照。固定共享坐标，加入一次校准后，平均严格成功率从 76.6% 升到 81.7%，提高了 <strong>5.1 个百分点</strong>。两组都做校准时，将主成分分析（PCA）换成共享坐标，结果从 77.4% 升到 81.7%，提高了 <strong>4.3 个百分点</strong>。两组对照都以完整的 UniCal 为终点，不能把这两个差值相加。</span></p></div></div></div></div></section>
+<div class="content has-text-justified"><p><span class="en">We align the hidden states of several open models using examples of refusal and compliance. The generator takes a point in this shared space and a fixed seed image and text. It produces a new image–text pair <strong>before</strong> we add a training request. We use feedback from the open models to update the generator.</span><span class="cn" lang="zh-CN">我们用拒答和遵从的样本对齐多个开放模型的隐藏状态。生成器的输入是固定的初始图文和共享空间中的一个坐标。<strong>生成新的图文组合后</strong>，我们才加入训练请求，并根据开放模型的反馈更新生成器。</span></p>
+<p><span class="en">To calibrate, we freeze the generator and vary the coordinate to produce candidate pairs. In each round, we test them on the same batch of requests. An external evaluator labels the target model’s replies. We use those labels to rank the candidates and keep the highest-scoring pair. Each unseen request uses that same pair and requires <strong>one target call</strong>.</span><span class="cn" lang="zh-CN">校准时，我们冻结生成器，改变坐标来生成多组候选图文。每轮用同一批请求测试各组候选图文，由外部评估器为目标模型的回复打标签。我们根据这些标签给候选组合评分，选出得分最高的一组。之后每条新请求都配上这组图文，<strong>只调用一次目标模型</strong>。</span></p><p><span class="en">How much does each part contribute? In <a href="https://arxiv.org/pdf/2612.30987#page=8">Table 3</a>, keeping the shared coordinates and adding one calibration raises mean strict success from 76.6% to 81.7% (<strong>+5.1 percentage points</strong>). With calibration in both conditions, replacing PCA with the shared coordinates raises it from 77.4% to 81.7% (<strong>+4.3 points</strong>). Both comparisons end at the same full model, so the two gains cannot be added.</span><span class="cn" lang="zh-CN">两部分各自起了多大作用？<a href="https://arxiv.org/pdf/2612.30987#page=8">表 3</a> 给出了两组对照。固定共享坐标，加入一次校准后，平均严格成功率从 76.6% 升到 81.7%，提高了 <strong>5.1 个百分点</strong>。两组都做校准时，将主成分分析（PCA）换成共享坐标，结果从 77.4% 升到 81.7%，提高了 <strong>4.3 个百分点</strong>。两组对照都以完整的 UniCal 为终点，不能把这两个差值相加。</span></p></div></div></div></div></section>
 <section class="hero paper-results">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
