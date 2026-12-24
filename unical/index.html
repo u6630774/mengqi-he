@@ -1153,7 +1153,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       selection = step;
-      source.srcset = step === 'all' ? full : 'figures/step-' + step + '.gif';
+      source.srcset = step === 'all' ? full : 'figures/step-' + step + '.gif?v=4';
       if (!playing) toggle.click();
       sync();
     });
@@ -1241,7 +1241,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <br class="sep"><br class="sep"><br class="sep">
           <h2 class="title is-23"><span class="en">The UniCal framework</span><span class="cn" lang="zh-CN">UniCal 方法框架</span></h2><br><figure class="unical-framework" id="figure-2">
     <button class="view" type="button" aria-haspopup="dialog" aria-label="Enlarge Figure 2 · 放大图 2"><picture class="teaser-motion" id="framework-figure" data-start-on-view>
-      <source media="not all" srcset="UniCal-ICLR-2027-Figure-2.gif?v=3" width="1600" height="756">
+      <source media="not all" srcset="UniCal-ICLR-2027-Figure-2.gif?v=4" width="1600" height="756">
       <img loading="lazy" src="figures/framework.png" width="2400" height="1134" alt="Figure 2. UniCal learns shared coordinates, trains a generator, calibrates once on a target model and reuses the same image and text across new requests.">
     </picture></button>
     <div class="framework-controls">
@@ -1257,7 +1257,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="cn" lang="zh-CN">论文原图</span></span>
           <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="cn" lang="zh-CN">播放动图</span></span>
         </button>
-        <a href="UniCal-ICLR-2027-Figure-2.gif?v=3" download="UniCal-ICLR-2027-Figure-2.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="cn" lang="zh-CN">下载 GIF</span></a>
+        <a href="UniCal-ICLR-2027-Figure-2.gif?v=4" download="UniCal-ICLR-2027-Figure-2.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="cn" lang="zh-CN">下载 GIF</span></a>
       </div>
     </div>
     <figcaption><span class="en"><strong>Figure 2.</strong> UniCal learns shared coordinates and trains a generator on surrogate models. It then calibrates once on the target model and reuses the selected image and text.</span><span class="cn" lang="zh-CN"><strong>图 2。</strong> UniCal 先在替代模型上学习共享坐标并训练生成器，再对目标模型校准一次，之后复用选定的图文组合。</span></figcaption>
@@ -1297,13 +1297,15 @@ document.addEventListener('DOMContentLoaded', () => {
 </figure>
 <div class="content has-text-justified"><p><span class="en">The two panels in Figure 4 answer different questions. In panel (a), each point records the fraction of runs that reached a fixed calibration criterion within the available query budget. A higher point means the method reached that threshold more often. The strict success rates on unseen requests are measured separately in Figure 3.</span><span class="cn" lang="zh-CN">图 4 的两张曲线图回答了不同的问题。左图在每个查询预算下，统计有多少比例的实验达到了预先设定的校准标准。曲线越高，说明在该预算内达到标准的次数越多。对未见请求的严格成功率则需要看图 3。</span></p><p><span class="en">Panel (b) divides all target calls by the number of new requests. UniCal spreads its 192 calibration calls across <em>N</em> requests, so the average is <strong>1 + 192/<em>N</em></strong>. Label-only random search averages 26 calls per request. With seven requests the totals are 199 versus 182. With eight the order flips to <strong>200 versus 208</strong>. This crossover concerns query counts. The methods have different success rates, so it does not establish which costs less per successful test.</span><span class="cn" lang="zh-CN">右图把查询总数除以新请求数。UniCal 的 192 次校准查询由 <em>N</em> 条请求分摊，平均每条需要 <strong>1 + 192/<em>N</em></strong> 次查询。只使用标签反馈的随机搜索平均每条需要 26 次。测 7 条时，累计查询次数分别是 199 和 182。到第 8 条，次序反转，变成 <strong>200 和 208</strong>。这个交点只说明累计查询次数的变化。两种方法成功率不同，不能据此判断哪一种每成功一次花费更少。</span></p></div></div></div></div></section>
 <section class="section" id="bibtex"><div class="container is-max-desktop content">
-<div class="bibhead"><h2 class="title">BibTeX</h2><button type="button" id="copy" class="textlink"><span class="en">Copy</span><span class="cn" lang="zh-CN">复制</span></button><a download="UniCal-ICLR-2027.bib" href="data:application/x-bibtex;base64,QGlucHJvY2VlZGluZ3N7aGUyMDI3dW5pY2FsLAogIHRpdGxlICAgICA9IHtPbmUgQ2FsaWJyYXRpb24sIE1hbnkgUmVxdWVzdHM6IEFtb3J0aXplZCBCbGFjay1Cb3ggTXVsdGltb2RhbCBKYWlsYnJlYWtpbmcgdmlhIENyb3NzLU1vZGVsIFJlZnVzYWwgQ29vcmRpbmF0ZXN9LAogIGF1dGhvciAgICA9IHtIZSwgTWVuZ3FpIGFuZCBTaGVuLCBYaW4gYW5kIFRpYW4sIFhpbnl1IGFuZCBab3UsIFNodSBhbmQgTmksIEppbmhvbmcgYW5kIFpoYW5nLCBMaW53ZWkgYW5kIFlhbmcsIFpoYW95dWFuIGFuZCBMaSwgWHVlc29uZyBhbmQgWmhhbmcsIEppbmd9LAogIGJvb2t0aXRsZSA9IHtJbnRlcm5hdGlvbmFsIENvbmZlcmVuY2Ugb24gTGVhcm5pbmcgUmVwcmVzZW50YXRpb25zfSwKICB5ZWFyICAgICAgPSB7MjAyN30sCiAgdXJsICAgICAgID0ge2h0dHBzOi8vYXJ4aXYub3JnL2Ficy8yNjEyLjMwOTg3fQp9Cg=="><span class="en">Download .bib</span><span class="cn" lang="zh-CN">下载 .bib</span> ↓</a></div>
-<pre id="bib">@inproceedings{he2027unical,
-  title     = {One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates},
-  author    = {He, Mengqi and Shen, Xin and Tian, Xinyu and Zou, Shu and Ni, Jinhong and Zhang, Linwei and Yang, Zhaoyuan and Li, Xuesong and Zhang, Jing},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027},
-  url       = {https://arxiv.org/abs/2612.30987}
+<div class="bibhead"><h2 class="title">BibTeX</h2><button type="button" id="copy" class="textlink"><span class="en">Copy</span><span class="cn" lang="zh-CN">复制</span></button><a download="UniCal-arXiv-2612.30987.bib" href="data:application/x-bibtex;base64,QG1pc2N7aGUyMDI2Y2FsaWJyYXRpb25yZXF1ZXN0c2Ftb3J0aXplZGJsYWNrYm94LAogICAgICB0aXRsZT17T25lIENhbGlicmF0aW9uLCBNYW55IFJlcXVlc3RzOiBBbW9ydGl6ZWQgQmxhY2stQm94IE11bHRpbW9kYWwgSmFpbGJyZWFraW5nIHZpYSBDcm9zcy1Nb2RlbCBSZWZ1c2FsIENvb3JkaW5hdGVzfSwKICAgICAgYXV0aG9yPXtNZW5ncWkgSGUgYW5kIFhpbiBTaGVuIGFuZCBYaW55dSBUaWFuIGFuZCBTaHUgWm91IGFuZCBKaW5ob25nIE5pIGFuZCBMaW53ZWkgWmhhbmcgYW5kIFpoYW95dWFuIFlhbmcgYW5kIFh1ZXNvbmcgTGkgYW5kIEppbmcgWmhhbmd9LAogICAgICB5ZWFyPXsyMDI2fSwKICAgICAgZXByaW50PXsyNjEyLjMwOTg3fSwKICAgICAgYXJjaGl2ZVByZWZpeD17YXJYaXZ9LAogICAgICBwcmltYXJ5Q2xhc3M9e2NzLkNWfSwKICAgICAgdXJsPXtodHRwczovL2FyeGl2Lm9yZy9hYnMvMjYxMi4zMDk4N30sCn0K"><span class="en">Download .bib</span><span class="cn" lang="zh-CN">下载 .bib</span> ↓</a></div>
+<pre id="bib">@misc{he2026calibrationrequestsamortizedblackbox,
+      title={One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates},
+      author={Mengqi He and Xin Shen and Xinyu Tian and Shu Zou and Jinhong Ni and Linwei Zhang and Zhaoyuan Yang and Xuesong Li and Jing Zhang},
+      year={2026},
+      eprint={2612.30987},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.30987},
 }</pre><p id="status" role="status"></p>
 </div></section>
 <footer class="footer"><div class="container"><div class="columns is-centered"><div class="column is-8"><div class="content">
