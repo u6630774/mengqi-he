@@ -1107,7 +1107,7 @@ p.venue-line{font-size:1rem;margin-bottom:.8rem}
 .unical-framework figcaption strong{color:var(--text-primary);font-weight:560}
 @media(max-width:768px){.unical-framework{scroll-margin-top:4.25rem}.unical-framework figcaption{font-size:.94rem;margin-top:.8rem}}
 </style><link rel="stylesheet" href="../research-assets/teaser.css">
-<script defer src="../research-assets/teaser.js"></script>
+<script defer src="../research-assets/teaser.js?v=2"></script>
 </head>
 <body>
 <button id="lang" type="button"><span class="en">中文</span><span class="cn" lang="zh-CN">English</span></button><section class="hero">
@@ -1173,7 +1173,17 @@ p.venue-line{font-size:1rem;margin-bottom:.8rem}
         <div class="column is-full">
           <br class="sep"><br class="sep"><br class="sep">
           <h2 class="title is-23"><span class="en">The UniCal framework</span><span class="cn" lang="zh-CN">UniCal 方法框架</span></h2><br><figure class="unical-framework" id="figure-2">
-    <button class="view" type="button" aria-haspopup="dialog" aria-label="Enlarge Figure 2. Overview of the UniCal framework."><img loading="lazy" src="figures/framework.png" width="2400" height="1134" alt="Figure 2. UniCal framework showing preparation on surrogate models above, one-time calibration below left, and reuse across requests below right."></button>
+    <button class="view" type="button" aria-haspopup="dialog" aria-label="Enlarge Figure 2. Overview of the UniCal framework."><picture class="teaser-motion" id="framework-figure" data-start-on-view>
+      <source media="not all" srcset="UniCal-ICLR-2027-Figure-2.gif" width="1920" height="908">
+      <img loading="lazy" src="figures/framework.png" width="2400" height="1134" alt="Figure 2. UniCal framework showing preparation on surrogate models above, one-time calibration below left, and reuse across requests below right.">
+    </picture></button>
+    <div class="teaser-tools" role="group" aria-label="Figure 2 · 图 2">
+  <button type="button" aria-controls="framework-figure" hidden>
+    <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="cn" lang="zh-CN">论文原图</span></span>
+    <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="cn" lang="zh-CN">播放动图</span></span>
+  </button>
+  <a href="UniCal-ICLR-2027-Figure-2.gif" download="UniCal-ICLR-2027-Figure-2.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="cn" lang="zh-CN">下载 GIF</span></a>
+</div>
     <figcaption><span class="en"><strong>Figure 2.</strong> Preparation on surrogate models (top), one-time calibration (bottom left), and reuse across requests (bottom right).</span><span class="cn" lang="zh-CN"><strong>图 2。</strong> 在替代模型上完成准备（上），对目标模型校准一次（左下），在不同请求中复用同一组图文（右下）。</span></figcaption>
   </figure>
 <div class="content has-text-justified"><p><span class="en">The top half of Figure 2 asks what several open models have in common when they refuse or comply with a request. We represent that shared pattern with a small set of coordinates. The lower half separates calibration from evaluation. On the left, the target model provides feedback during calibration. On the right, the image and text are already fixed. Each new request still needs a model response, but it does not reopen calibration.</span><span class="cn" lang="zh-CN">图 2 上半部分关注不同开放模型在拒答或回答时表现出的共性。我们用一组低维坐标表示这种共性。下半部分把两个容易混淆的阶段分开了。左下角是校准，目标模型的反馈会影响最终选定的图文组合。到了右下角，图文组合已经固定。<strong>每条新请求仍然要调用模型一次，但不会再触发校准。</strong></span></p><p><span class="en">How much does each part contribute? In <a href="https://arxiv.org/pdf/2612.30987#page=8">Table 3</a>, keeping the shared coordinates and adding one calibration raises mean strict success from 76.6% to 81.7% (<strong>+5.1 percentage points</strong>). With calibration in both conditions, replacing PCA with the shared coordinates raises it from 77.4% to 81.7% (<strong>+4.3 points</strong>). Both comparisons end at the same full model, so the two gains cannot be added.</span><span class="cn" lang="zh-CN">两部分各自起了多大作用？<a href="https://arxiv.org/pdf/2612.30987#page=8">表 3</a> 给出了两组对照。固定共享坐标，加入一次校准后，平均严格成功率从 76.6% 升到 81.7%，提高了 <strong>5.1 个百分点</strong>。两组都做校准时，将主成分分析（PCA）换成共享坐标，结果从 77.4% 升到 81.7%，提高了 <strong>4.3 个百分点</strong>。两组对照都以完整的 UniCal 为终点，不能把这两个差值相加。</span></p></div></div></div></div></section>
