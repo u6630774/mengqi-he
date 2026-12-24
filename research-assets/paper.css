@@ -79,3 +79,9 @@ dialog::backdrop{background:#101924d9}dialog img{max-height:90vh;max-width:96vw;
  pre{font-size:12px;padding:13px}h2{margin-bottom:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.teaser{max-width:900px;margin:36px auto 0}
+.teaser .zoom img{width:100%}
+.ega .teaser .zoom{max-width:608px;margin-inline:auto}
+#experiments .cover{margin-top:24px}
+@media(max-width:760px){.teaser{margin-top:26px}#experiments .cover{margin-top:18px}}
