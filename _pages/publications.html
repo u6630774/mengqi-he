@@ -29,7 +29,7 @@ permalink: /publications/
         <span class="paper-venue">{{ paper.venue | escape }} {{ paper.year }}</span> ·
         <span class="paper-status">{% if paper.status_url %}<a href="{{ paper.status_url | escape }}">{{ paper.status | escape }}</a>{% else %}{{ paper.status | escape }}{% endif %}</span>
         {%- if paper.note %} · <span class="paper-note">{% if paper.note_url %}<a href="{{ paper.note_url | escape }}">{{ paper.note | escape }}</a>{% else %}{{ paper.note | escape }}{% endif %}</span>{% endif %}<br>
-        <a href="{{ paper.url | escape }}">{{ paper.source }}</a>{% if paper.figure %} · <a href="{{ paper.figure | relative_url }}">Token alignment figure</a>{% endif %}
+        <a href="{{ paper.url | escape }}">{{ paper.source }}</a>{% if paper.arxiv_url %} · <a href="{{ paper.arxiv_url | escape }}">arXiv</a>{% endif %}{% if paper.project_url %} · <a href="{{ paper.project_url | relative_url }}">Project</a>{% endif %}{% if paper.figure %} · <a href="{{ paper.figure | relative_url }}">Token alignment figure</a>{% endif %}
       </p>
     </article>
   </div>

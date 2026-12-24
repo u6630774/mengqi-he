@@ -47,7 +47,7 @@ Student Software Developer, COMP3500 industry project. Worked on localisation fo
 
 I am the first author of 7 of my 10 peer-reviewed papers. See the [full publication list]({{ '/publications/' | relative_url }}) for papers, authors and venues.
 
-- [One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates](https://openreview.net/forum?id=XCj6DK0V7q) (UniCal). **ICLR 2027**. First author.<br>
+- [One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates](https://openreview.net/forum?id=XCj6DK0V7q) (UniCal). **ICLR 2027**. First author. [arXiv](https://arxiv.org/abs/2612.30987) · [Project]({{ '/unical/' | relative_url }})<br>
   We developed UniCal, a black-box multimodal jailbreak method that requires only one calibration per target model and generalises to unseen requests without further optimisation.
 
 ### Preprint
