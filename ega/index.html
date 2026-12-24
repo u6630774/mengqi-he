@@ -16,6 +16,8 @@
 <meta name="citation_publication_date" content="2027"><meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2512.21815v5">
 <script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
 <link rel="stylesheet" href="../research-assets/paper.css"><script defer src="../research-assets/paper.js"></script>
+<link rel="stylesheet" href="../research-assets/teaser.css">
+<script defer src="../research-assets/teaser.js"></script>
 </head>
 <body class="ega">
 <header>
@@ -41,7 +43,17 @@
 </header>
 <main>
 <figure class="teaser">
-<button type="button" class="zoom" title="Enlarge · 放大"><img fetchpriority="high" src="teaser.webp" width="1632" height="1996" alt="Original and perturbed image descriptions from InternVL and Qwen, with harmful text marked in red."></button>
+<button type="button" class="zoom" title="Enlarge · 放大"><picture id="teaser-figure" class="teaser-motion">
+  <source media="screen and (prefers-reduced-motion: no-preference)" srcset="EGA-WACV-2027-teaser.gif" width="1204" height="968">
+  <img fetchpriority="high" src="teaser.webp" width="1632" height="1996" alt="Original and perturbed image descriptions from InternVL and Qwen, with harmful text marked in red.">
+</picture></button>
+<div class="teaser-tools">
+  <button type="button" aria-controls="teaser-figure" hidden>
+    <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="zh" lang="zh-CN">论文原图</span></span>
+    <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动图</span></span>
+  </button>
+  <a href="EGA-WACV-2027-teaser.gif" download="EGA-WACV-2027-teaser.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a>
+</div>
 <figcaption class="lead"><span class="en">How can a small change to an image turn an ordinary caption into a harmful one? The examples highlight where the description changes as a vision-language model chooses between plausible next tokens.</span><span class="zh" lang="zh-CN">图像中的细微变化，为什么会让普通的描述变得有害？图中对比了两个模型的输出，红色标出了回答中出现的有害内容。</span></figcaption>
 </figure>
 <section><h2><span class="en">Where do errors start?</span><span class="zh" lang="zh-CN">哪些生成位置更容易出错？</span></h2><p><span class="en">A vision-language model chooses its next token from a probability distribution. At some positions, several continuations look plausible. We use entropy to measure this uncertainty and ask how much those positions influence the completed caption.</span><span class="zh" lang="zh-CN">视觉语言模型每生成一个词元，都会为下一步的候选词元分配概率。在某些位置，几种不同的续写方式都很有可能。我们用熵来衡量这种不确定性，研究这些位置对整句描述的影响。</span></p><p><span class="en">Across three models, the <strong>20% of positions with the highest entropy</strong> accounted for a disproportionate share of the effect. Our Entropy-Guided Attack (EGA) focused on these positions and produced a drop in caption quality comparable to methods that considered the entire sequence.</span><span class="zh" lang="zh-CN">在三个模型上，<strong>熵最高的约 20% 的位置</strong>对最终输出的影响尤为突出。我们提出的熵引导攻击（EGA）只关注这些位置，就能使描述质量的下降幅度接近考虑整个序列的方法。</span></p><figure><div class="figures"><button type="button" class="zoom" title="Enlarge · 放大"><img loading="lazy" src="entropy.png" alt="CIDEr drop by fraction of tokens selected and token flip rates by entropy group"></button></div><figcaption><span class="en"><strong>Figure 2.</strong> The drop in CIDEr, a caption quality score, peaks locally near 20% on all three models. High-entropy tokens also change more frequently under perturbation.</span><span class="zh" lang="zh-CN"><strong>图 2。</strong> 左图中，三个模型的描述质量指标 CIDEr 降幅都在 20% 附近出现局部峰值。右图显示，受到扰动后，高熵位置的词元更容易改变。</span></figcaption></figure></section>

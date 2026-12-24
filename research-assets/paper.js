@@ -21,7 +21,8 @@ const dialog = $('dialog');
 document.querySelectorAll('.zoom').forEach(el => {
   el.onclick = () => {
     const image = el.querySelector('img');
-    dialog.querySelector('img').src = image.src;
+    dialog.classList.toggle('large-teaser', Boolean(image.closest('.teaser-motion')));
+    dialog.querySelector('img').src = image.currentSrc || image.src;
     dialog.querySelector('img').alt = image.alt;
     dialog.showModal();
   };

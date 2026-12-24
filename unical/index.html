@@ -1106,7 +1106,9 @@ p.venue-line{font-size:1rem;margin-bottom:.8rem}
 .unical-framework figcaption{font-size:1rem;line-height:1.6;margin:1rem auto 0;color:var(--text-secondary);text-align:center;text-wrap:balance}
 .unical-framework figcaption strong{color:var(--text-primary);font-weight:560}
 @media(max-width:768px){.unical-framework{scroll-margin-top:4.25rem}.unical-framework figcaption{font-size:.94rem;margin-top:.8rem}}
-</style></head>
+</style><link rel="stylesheet" href="../research-assets/teaser.css">
+<script defer src="../research-assets/teaser.js"></script>
+</head>
 <body>
 <button id="lang" type="button"><span class="en">中文</span><span class="cn" lang="zh-CN">English</span></button><section class="hero">
     <div class="hero-body">
@@ -1151,7 +1153,17 @@ p.venue-line{font-size:1rem;margin-bottom:.8rem}
         <div class="column is-full">
           <br class="sep"><br class="sep"><br class="sep">
           <h2 class="title is-23"><span class="en">One calibration, many requests</span><span class="cn" lang="zh-CN">一次校准，多条请求</span></h2><br><figure class="item is-vcentered">
-<button type="button" class="view" aria-haspopup="dialog" aria-label="Enlarge Figure 1. Transfer, per-request search and one-time calibration with reuse across requests."><img fetchpriority="high" src="figures/overview.png" alt="Figure 1. Transfer, per-request search and one-time calibration with reuse across requests." width="2020" height="1012"></button>
+<button type="button" class="view" aria-haspopup="dialog" aria-label="Enlarge Figure 1. Transfer, per-request search and one-time calibration with reuse across requests."><picture id="teaser-figure" class="teaser-motion">
+  <source media="screen and (prefers-reduced-motion: no-preference)" srcset="UniCal-ICLR-2027-teaser.gif" width="1760" height="882">
+  <img fetchpriority="high" src="figures/overview.png" alt="Figure 1. Transfer, per-request search and one-time calibration with reuse across requests." width="2020" height="1012">
+</picture></button>
+<div class="teaser-tools">
+  <button type="button" aria-controls="teaser-figure" hidden>
+    <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="cn" lang="zh-CN">论文原图</span></span>
+    <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="cn" lang="zh-CN">播放动图</span></span>
+  </button>
+  <a href="UniCal-ICLR-2027-teaser.gif" download="UniCal-ICLR-2027-teaser.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="cn" lang="zh-CN">下载 GIF</span></a>
+</div>
 <figcaption><span class="en"><strong>Figure 1.</strong> UniCal calibrates once on a target model, then reuses the same image and text across unseen requests without further updates.</span><span class="cn" lang="zh-CN"><strong>图 1。</strong> UniCal 只对目标模型校准一次。之后换用不同的新请求，附带的图像和文本始终保持不变。</span></figcaption>
 </figure>
 <div class="content has-text-justified"><p><span class="en">When a safety failure carries over, <strong>what changed between tests?</strong> In Figure 1(a), the same input goes to different models. In Figure 1(b), a new request can trigger a fresh search on the target model. If we keep the target model, image and accompanying text fixed, will the failure recur when we change only the request?</span><span class="cn" lang="zh-CN">说一次安全失误能“迁移”，首先要问，<strong>两次测试之间究竟换了什么？</strong>图 1(a) 保持输入不变，换一个模型看结果。图 1(b) 中，每换一条请求，评测者都可以根据目标模型的反馈重新搜索。这两种设置都没有直接回答一个问题。如果模型、图片和配套文本全都固定，只换请求，之前的安全失误还会出现吗？</span></p><p><span class="en">Figure 1(c) isolates this question. We set aside the test requests before calibration and reuse the same image and text for each one. The fraction of new requests that produce a violation measures how widely the failure recurs. A test that allows a fresh search on every request cannot separate that effect from the benefit of searching again.</span><span class="cn" lang="zh-CN">图 1(c) 把这个问题单独拿出来测。我们在校准前就划出测试请求，之后每条请求都配上相同的图片和文本。统计多少条新请求仍然出现违规回答，就能衡量这种失误的影响范围。如果每次都重新搜索，就很难分清，究竟是原来的问题延续了下来，还是新一轮搜索又找到了别的问题。</span></p></div></div></div></div></section>
@@ -1219,8 +1231,8 @@ $('lang').onclick=()=>{
 const zoom=$('zoom');
 for(const button of document.querySelectorAll('.view'))button.onclick=()=>{
   const im=button.querySelector('img');
-  if(!zoom.showModal){window.open(im.src,'_blank','noopener');return}
-  $('large').src=im.src;$('large').alt=im.alt;zoom.showModal();zoom.scrollLeft=zoom.scrollTop=0;
+  if(!zoom.showModal){window.open(im.currentSrc || im.src,'_blank','noopener');return}
+  $('large').src=im.currentSrc || im.src;$('large').alt=im.alt;zoom.showModal();zoom.scrollLeft=zoom.scrollTop=0;
 };
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
 $('copy').onclick=async()=>{

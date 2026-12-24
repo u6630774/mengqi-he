@@ -1,0 +1,28 @@
+/* The motion version and the paper illustration share one zoom target. */
+.teaser-motion { display:block; width:100%; line-height:0 }
+.teaser-motion img { display:block; height:auto; width:100% }
+.teaser-tools {
+  display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap;
+  gap:0 18px; max-width:910px; margin:5px auto 0;
+  color:#536176; font-size:13.5px; line-height:1.5;
+}
+.teaser-tools button, .teaser-tools a, .teaser-tools .teaser-option {
+  display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+}
+.teaser-tools button, .teaser-tools a {
+  font:inherit; color:inherit; min-height:30px; cursor:pointer;
+  padding:0; border:0; background:none; text-decoration:none;
+}
+.teaser-tools [hidden] { display:none!important }
+.teaser-tools button:hover, .teaser-tools a:hover { color:var(--tone,#185cb1); text-decoration:underline; text-underline-offset:3px }
+.teaser-tools :focus-visible { outline:2px solid #2171c3; outline-offset:3px }
+.teaser-tools svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.ega .teaser .zoom, .ega .teaser-tools { max-width:684px }
+@media (max-width:760px){
+  .teaser-tools { font-size:13px; gap:0 15px; margin-top:3px }
+  .teaser-tools button, .teaser-tools a { min-height:36px }
+  dialog.large-teaser { overflow:auto; max-width:97vw; max-height:92vh }
+  dialog.large-teaser img { width:940px; max-width:none; max-height:none; height:auto; cursor:zoom-out }
+  .ega dialog.large-teaser img { width:670px }
+}
+@media print { .teaser-tools { display:none } }

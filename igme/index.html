@@ -11,6 +11,8 @@
 <meta name="citation_publication_date" content="2026"><meta name="citation_conference_title" content="2026 International Conference on Digital Image Computing: Techniques and Applications (DICTA)"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2607.27465v2">
 <script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
 <link rel="stylesheet" href="../research-assets/paper.css"><script defer src="../research-assets/paper.js"></script>
+<link rel="stylesheet" href="../research-assets/teaser.css">
+<script defer src="../research-assets/teaser.js"></script>
 </head>
 <body class="igme">
 <header>
@@ -29,8 +31,18 @@
 </header>
 <main>
 <figure class="teaser">
-<button type="button" class="zoom" title="Enlarge · 放大"><img fetchpriority="high" src="teaser.webp" width="2196" height="878" alt="Cityscapes input, perturbed image, ground truth and segmentation masks from the source and target models."></button>
-<figcaption class="lead"><span class="en">The same image perturbation disrupts the source model’s segmentation (Noise) far more than the target model’s (Noise+). Can we narrow this gap using just one source model?</span><span class="zh" lang="zh-CN">同一张图像受到扰动后，源模型的分割结果（Noise）比目标模型的结果（Noise+）退化得更明显。只用一个源模型，能否缩小这个差距？</span></figcaption>
+<button type="button" class="zoom" title="Enlarge · 放大"><picture id="teaser-figure" class="teaser-motion">
+  <source media="screen and (prefers-reduced-motion: no-preference)" srcset="IGME-DICTA-2026-teaser.gif" width="1440" height="720">
+  <img fetchpriority="high" src="teaser.webp" width="2196" height="878" alt="Cityscapes input, perturbed image, ground truth and segmentation masks from the source and target models.">
+</picture></button>
+<div class="teaser-tools">
+  <button type="button" aria-controls="teaser-figure" hidden>
+    <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="zh" lang="zh-CN">论文原图</span></span>
+    <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动图</span></span>
+  </button>
+  <a href="IGME-DICTA-2026-teaser.gif" download="IGME-DICTA-2026-teaser.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a>
+</div>
+<figcaption class="lead"><span class="en">Watch the car straight ahead. With the same PGD-perturbed image, DeepLabV3 misses the car, while DeepLabV3+ still segments it. Can we narrow this transfer gap using a single source model?</span><span class="zh" lang="zh-CN">看正前方那辆车。同一张经 PGD 扰动的街景图，源模型 DeepLabV3 漏掉了它，目标模型 DeepLabV3+ 却仍能分出它的轮廓。只用一个源模型，能否缩小这种迁移差距？</span></figcaption>
 </figure>
 <section><h2><span class="en">What changes in a segmentation mask?</span><span class="zh" lang="zh-CN">分割掩码如何变化？</span></h2><p><span class="en">A segmentation model assigns a label to each pixel. In this example, both methods start with the same prediction of a cat. At step five, the baseline still captures most of its outline, while the IGME prediction has lost the entire foreground. Switch steps to follow the change.</span><span class="zh" lang="zh-CN">语义分割模型为每个像素分配类别。这个例子中，两种方法从同一张猫的分割结果开始。到第 5 轮时，基线方法仍保留了大部分轮廓，IGME 对应的预测中前景已完全消失。切换轮次可以查看变化过程。</span></p><div class="data"><div class="switch" aria-label="Iteration"><button data-frame="3" aria-pressed="false"><span class="en">Step 1</span><span class="zh" lang="zh-CN">第 1 轮</span></button><button data-frame="4" aria-pressed="true"><span class="en">Step 5</span><span class="zh" lang="zh-CN">第 5 轮</span></button><button data-frame="5" aria-pressed="false"><span class="en">Step 10</span><span class="zh" lang="zh-CN">第 10 轮</span></button><button data-frame="6" aria-pressed="false"><span class="en">Step 20</span><span class="zh" lang="zh-CN">第 20 轮</span></button></div><div class="masks"><button class="zoom" title="Enlarge · 放大"><img loading="lazy" src="masks/cme4_1.jpg"  alt="Input"><span class="en">Input</span><span class="zh" lang="zh-CN">原图</span></button><button class="zoom" title="Enlarge · 放大"><img loading="lazy" src="masks/cme4_2.jpg"  alt="Clean prediction"><span class="en">Clean prediction</span><span class="zh" lang="zh-CN">原始分割</span></button><button class="zoom" title="Enlarge · 放大"><img loading="lazy" src="masks/cme4_4.jpg" data-series="cme4" data-label="Baseline" alt="Baseline, iteration 5"><span class="en">Baseline</span><span class="zh" lang="zh-CN">基线方法</span></button><button class="zoom" title="Enlarge · 放大"><img loading="lazy" src="masks/igme4_4.jpg" data-series="igme4" data-label="IGME" alt="IGME, iteration 5"><span class="en">IGME</span><span class="zh" lang="zh-CN">IGME</span></button></div></div><p class="caption"><span class="en">Figure 3 · One example from the paper. The red region marks the predicted foreground. The tables below compare performance across images.</span><span class="zh" lang="zh-CN">图 3 · 论文中的一个示例。暗红色区域表示预测的前景。下表汇总了跨图像的实验结果。</span></p></section>
 <section id="experiments">

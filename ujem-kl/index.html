@@ -18,6 +18,8 @@
 <meta name="citation_publication_date" content="2026"><meta name="citation_journal_title" content="Transactions on Machine Learning Research"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2605.10764v4">
 <script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
 <link rel="stylesheet" href="../research-assets/paper.css"><script defer src="../research-assets/paper.js"></script>
+<link rel="stylesheet" href="../research-assets/teaser.css">
+<script defer src="../research-assets/teaser.js"></script>
 </head>
 <body class="ujem-kl">
 <header>
@@ -47,7 +49,17 @@
 </header>
 <main>
 <figure class="teaser">
-<button type="button" class="zoom" title="Enlarge · 放大"><img fetchpriority="high" src="teaser.png" width="2212" height="1003" alt="Comparison of fixed response targets and the untargeted UJEM-KL objective across three vision-language models."></button>
+<button type="button" class="zoom" title="Enlarge · 放大"><picture id="teaser-figure" class="teaser-motion">
+  <source media="screen and (prefers-reduced-motion: no-preference)" srcset="UJEM-KL-TMLR-2026-teaser.gif" width="1680" height="762">
+  <img fetchpriority="high" src="teaser.png" width="2212" height="1003" alt="Comparison of fixed response targets and the untargeted UJEM-KL objective across three vision-language models.">
+</picture></button>
+<div class="teaser-tools">
+  <button type="button" aria-controls="teaser-figure" hidden>
+    <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="zh" lang="zh-CN">论文原图</span></span>
+    <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动图</span></span>
+  </button>
+  <a href="UJEM-KL-TMLR-2026-teaser.gif" download="UJEM-KL-TMLR-2026-teaser.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a>
+</div>
 <figcaption class="lead"><span class="en">Different models can express the same answer in different words. The examples show how requiring a fixed opening phrase can obscure whether a safety failure transfers across models.</span><span class="zh" lang="zh-CN">不同模型可以用不同的措辞表达同一个答案。图中对比了限定和不限定回答开头的两种评测方式，展示固定开头的要求如何影响我们对跨模型迁移的判断。</span></figcaption>
 </figure>
 <section><h2><span class="en">Where does a refusal take shape?</span><span class="zh" lang="zh-CN">模型在何处决定拒答？</span></h2><p><span class="en">We found that models assign far more probability to refusal words at a small set of high-entropy positions. Several alternatives already have appreciable probability at those points. UJEM-KL focuses on uncertainty at those positions and uses a KL penalty to keep the rest of the response stable.</span><span class="zh" lang="zh-CN">我们发现，模型分配给拒答词的概率主要集中在少数高熵位置。在这些位置，其他候选词原本也有相当的概率。UJEM-KL 关注这些位置的不确定性，并通过 KL 正则项保持其余位置的输出分布稳定。</span></p><figure><div class="figures pair"><button type="button" class="zoom" title="Enlarge · 放大"><img loading="lazy" src="topk_token.png" alt="Top ten next-token candidates before and after perturbation"></button><button type="button" class="zoom" title="Enlarge · 放大"><img loading="lazy" src="hi_lo_refusal_mass.png" alt="Refusal probability mass at low- and high-entropy positions for three models"></button></div><figcaption><span class="en"><strong>Figure 3.</strong> The candidate distribution at a decision point and the share of probability assigned to refusal tokens across Qwen, InternVL and LLaVA.</span><span class="zh" lang="zh-CN"><strong>图 3。</strong> 决策位置的候选词分布，以及 Qwen、InternVL 和 LLaVA 在低熵与高熵位置分配给拒答词的概率。</span></figcaption></figure></section>
