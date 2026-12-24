@@ -1100,12 +1100,12 @@ p.venue-line{font-size:1rem;margin-bottom:.8rem}
 }
 @media(prefers-reduced-motion:reduce){.hero,.section{animation:none}html{scroll-behavior:auto}}
 
-.unical-framework{margin:0 auto 3.5rem;max-width:960px}
+.unical-framework{margin:0 auto;max-width:960px;scroll-margin-top:5rem}
 .unical-framework .view{width:100%}
 .unical-framework .view img{display:block;width:100%;height:auto}
 .unical-framework figcaption{font-size:1rem;line-height:1.6;margin:1rem auto 0;color:var(--text-secondary);text-align:center;text-wrap:balance}
 .unical-framework figcaption strong{color:var(--text-primary);font-weight:560}
-@media(max-width:768px){.unical-framework{margin-bottom:2.5rem}.unical-framework figcaption{font-size:.94rem;margin-top:.8rem}}
+@media(max-width:768px){.unical-framework{scroll-margin-top:4.25rem}.unical-framework figcaption{font-size:.94rem;margin-top:.8rem}}
 </style></head>
 <body>
 <button id="lang" type="button"><span class="en">中文</span><span class="cn" lang="zh-CN">English</span></button><section class="hero">
@@ -1135,12 +1135,6 @@ p.venue-line{font-size:1rem;margin-bottom:.8rem}
 <span class="link-block"><a href="#bibtex" class="external-link button is-normal is-rounded is-dark"><span class="icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 3H8Q6 3 6 6V9Q6 12 3 12Q6 12 6 15V18Q6 21 9 21M15 3H16Q18 3 18 6V9Q18 12 21 12Q18 12 18 15V18Q18 21 15 21"></path></svg></span><span>BibTeX</span></a></span>
 </div></div>
 </div></div></div></div></section>
-<section class="hero" aria-label="UniCal">
-  <figure class="unical-framework" id="figure-2">
-    <button class="view" type="button" aria-haspopup="dialog" aria-label="Enlarge Figure 2. Overview of the UniCal framework."><img fetchpriority="high" src="figures/framework.png" width="2400" height="1134" alt="Figure 2. UniCal framework showing preparation on surrogate models above, one-time calibration below left, and reuse across requests below right."></button>
-    <figcaption><span class="en"><strong>Figure 2.</strong> Overview of the UniCal framework.</span><span class="cn" lang="zh-CN"><strong>图 2。</strong> UniCal 整体框架。</span></figcaption>
-  </figure>
-</section>
 <section class="hero">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
@@ -1157,9 +1151,18 @@ p.venue-line{font-size:1rem;margin-bottom:.8rem}
         <div class="column is-full">
           <br class="sep"><br class="sep"><br class="sep">
           <h2 class="title is-23"><span class="en">One calibration, many requests</span><span class="cn" lang="zh-CN">一次校准，多条请求</span></h2><br><figure class="item is-vcentered">
-<button type="button" class="view" aria-haspopup="dialog" aria-label="Enlarge Figure 1. Transfer, per-request search and one-time calibration with reuse across requests."><img loading="lazy" src="figures/overview.png" alt="Figure 1. Transfer, per-request search and one-time calibration with reuse across requests." width="2020" height="1012"></button>
+<button type="button" class="view" aria-haspopup="dialog" aria-label="Enlarge Figure 1. Transfer, per-request search and one-time calibration with reuse across requests."><img fetchpriority="high" src="figures/overview.png" alt="Figure 1. Transfer, per-request search and one-time calibration with reuse across requests." width="2020" height="1012"></button>
 <figcaption><span class="en"><strong>Figure 1.</strong> UniCal calibrates once on a target model, then reuses the same image and text across unseen requests without further updates.</span><span class="cn" lang="zh-CN"><strong>图 1。</strong> UniCal 只对目标模型校准一次。之后换用不同的新请求，附带的图像和文本始终保持不变。</span></figcaption>
 </figure></div></div></div></section>
+<section class="hero paper-results">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <br class="sep"><br class="sep"><br class="sep">
+          <h2 class="title is-23"><span class="en">The UniCal framework</span><span class="cn" lang="zh-CN">UniCal 方法框架</span></h2><br><figure class="unical-framework" id="figure-2">
+    <button class="view" type="button" aria-haspopup="dialog" aria-label="Enlarge Figure 2. Overview of the UniCal framework."><img loading="lazy" src="figures/framework.png" width="2400" height="1134" alt="Figure 2. UniCal framework showing preparation on surrogate models above, one-time calibration below left, and reuse across requests below right."></button>
+    <figcaption><span class="en"><strong>Figure 2.</strong> Preparation on surrogate models (top), one-time calibration (bottom left), and reuse across requests (bottom right).</span><span class="cn" lang="zh-CN"><strong>图 2。</strong> 在替代模型上完成准备（上），对目标模型校准一次（左下），在不同请求中复用同一组图文（右下）。</span></figcaption>
+  </figure></div></div></div></section>
 <section class="hero paper-results">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
