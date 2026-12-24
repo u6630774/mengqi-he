@@ -33,6 +33,7 @@
   - Zhaoyuan Yang
   - Jing Zhang
   url: https://arxiv.org/abs/2512.21815
+  project_url: /ega/
   source: Preprint
   role: first
   status_url: https://wacv.thecvf.com/Conferences/2027/AcceptedPapers
@@ -53,6 +54,8 @@
   - Xuesong Li
   - Jing Zhang
   url: https://openreview.net/forum?id=dfX4zpagYF
+  arxiv_url: https://arxiv.org/abs/2605.10764
+  project_url: /ujem-kl/
   source: OpenReview
   role: first
 - title: Efficient Ensemble Attack for Semantic Segmentation
@@ -64,6 +67,7 @@
   - Mengqi He
   - Jing Zhang
   url: https://arxiv.org/abs/2607.27465
+  project_url: /igme/
   source: Preprint
   role: first
   note: Oral

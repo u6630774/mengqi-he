@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-Entropy Tokens as Failure Points in Vision-Language Models | WACV 2027 · Oral</title>
+<meta name="description" content="EGA identifies how a small share of uncertain tokens affects errors and harmful responses in vision-language models."><link rel="canonical" href="https://u6630774.github.io/mengqi-he/ega/">
+<meta property="og:type" content="article"><meta property="og:title" content="High-Entropy Tokens as Failure Points in Vision-Language Models"><meta property="og:description" content="EGA identifies how a small share of uncertain tokens affects errors and harmful responses in vision-language models.">
+<meta property="og:url" content="https://u6630774.github.io/mengqi-he/ega/"><meta property="og:image" content="https://u6630774.github.io/mengqi-he/ega/EGA-WACV-2027.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="650">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://u6630774.github.io/mengqi-he/ega/EGA-WACV-2027.png">
+<meta name="citation_title" content="High-Entropy Tokens as Failure Points in Vision-Language Models"><meta name="citation_author" content="Mengqi He">
+<meta name="citation_author" content="Xinyu Tian">
+<meta name="citation_author" content="Xin Shen">
+<meta name="citation_author" content="Jinhong Ni">
+<meta name="citation_author" content="Shu Zou">
+<meta name="citation_author" content="Zhaoyuan Yang">
+<meta name="citation_author" content="Jing Zhang">
+<meta name="citation_publication_date" content="2027"><meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2512.21815v5">
+<script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
+<link rel="stylesheet" href="../research-assets/paper.css"><script defer src="../research-assets/paper.js"></script>
+</head>
+<body class="ega">
+<header>
+<button id="lang"><span class="en">中文</span><span class="zh" lang="zh-CN">English</span></button>
+<h1 lang="en">High-Entropy Tokens as Failure Points <br>in Vision-Language Models</h1><div class="venue">WACV 2027 · Oral</div>
+<div class="authors"><span><a href="https://u6630774.github.io/mengqi-he/">Mengqi He<sup>1</sup></a>,</span>
+<span><a href="https://xytian1008.github.io/">Xinyu Tian<sup>1</sup></a>,</span>
+<span><a href="https://scholar.google.com/citations?user=LDQPQd4AAAAJ">Xin Shen<sup>2</sup></a>,</span>
+<span><a href="https://scholar.google.com/citations?user=AYiMs8cAAAAJ">Jinhong Ni<sup>1</sup></a>,</span>
+<i class="break"></i><span><a href="https://scholar.google.com/citations?user=0-peT50AAAAJ">Shu Zou<sup>1</sup></a>,</span>
+<span><a href="https://scholar.google.com/citations?user=qxa04lIAAAAJ">Zhaoyuan Yang<sup>3</sup></a>,</span>
+<span><a href="https://jingzhang617.github.io/">Jing Zhang<sup>1</sup></a></span></div>
+<div class="institutions"><span><sup>1</sup>The Australian National University</span>
+<span><sup>2</sup>Adelaide University</span>
+<span><sup>3</sup>GE Research</span></div>
+<nav aria-label="Paper resources">
+<a href="https://arxiv.org/abs/2512.21815v5"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4L20 21M20 3L4 20M4 4L9 4L16 12L10 19"/></svg>arXiv</a>
+<a href="https://arxiv.org/pdf/2512.21815v5"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 17l4-7 4 7-7-2"/></svg><span class="en">Paper</span><span class="zh" lang="zh-CN">论文 PDF</span></a>
+<a href="https://wacv.thecvf.com/virtual/2027/oral/4874"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v13H2ZM12 17v5M7 22l5-5 5 5M6 13l4-4 3 2 4-4"/></svg><span class="en">WACV Oral</span><span class="zh" lang="zh-CN">大会口头报告</span></a>
+<a href="https://huggingface.co/papers/2512.21815"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6l5-3 5 3 5-3 5 3v15l-5-3-5 3-5-3-5 3ZM12 6v15M7 8v5M17 8v5"/></svg>HF Papers</a>
+<a href="#bibtex"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H8Q6 3 6 6V9Q6 12 3 12Q6 12 6 15V18Q6 21 9 21M15 3H16Q18 3 18 6V9Q18 12 21 12Q18 12 18 15V18Q18 21 15 21"/></svg>BibTeX</a>
+</nav>
+</header>
+<main>
+<figure class="cover">
+<button class="zoom" title="Enlarge · 放大"><img id="cover" fetchpriority="high" src="EGA-WACV-2027.png" data-base="EGA-WACV-2027" alt="On 1,000 COCO images, Qwen2.5-VL-7B-Instruct showed similar attack success rates for MIE and EGA, but 11.44% and 34.87% of captions were flagged as harmful." width="1200" height="650"></button>
+<div class="controls"><button id="motion"><span id="pause"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Still image</span><span class="zh" lang="zh-CN">静态图</span></span><span id="play" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动画</span></span></button>
+<a href="EGA-WACV-2027.gif" download="EGA-WACV-2027.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a></div>
+<figcaption class="lead"><span class="en">Two methods disrupted image captions at nearly the same rate. On Qwen2.5-VL-7B, the safety judge flagged <strong>11.44%</strong> of MIE captions and <strong>34.87%</strong> of EGA captions as harmful.</span><span class="zh" lang="zh-CN">两种方法让图像描述出错的比例接近，但在 Qwen2.5-VL-7B 上，评估器判为有害的描述占比相差很大。MIE 为 <strong>11.44%</strong>，EGA 为 <strong>34.87%</strong>。</span></figcaption>
+</figure>
+<section><h2><span class="en">Where do errors start?</span><span class="zh" lang="zh-CN">哪些生成位置更容易出错？</span></h2><p><span class="en">A vision-language model chooses its next token from a probability distribution. At some positions, several continuations look plausible. We use entropy to measure this uncertainty and ask how much those positions influence the completed caption.</span><span class="zh" lang="zh-CN">视觉语言模型每生成一个词元，都会为下一步的候选词元分配概率。在某些位置，几种不同的续写方式都很有可能。我们用熵来衡量这种不确定性，研究这些位置对整句描述的影响。</span></p><p><span class="en">Across three models, the <strong>20% of positions with the highest entropy</strong> accounted for a disproportionate share of the effect. Our Entropy-Guided Attack (EGA) focused on these positions and produced a drop in caption quality comparable to methods that considered the entire sequence.</span><span class="zh" lang="zh-CN">在三个模型上，<strong>熵最高的约 20% 的位置</strong>对最终输出的影响尤为突出。我们提出的熵引导攻击（EGA）只关注这些位置，就能使描述质量的下降幅度接近考虑整个序列的方法。</span></p><figure><div class="figures"><button type="button" class="zoom" title="Enlarge · 放大"><img loading="lazy" src="entropy.png" alt="CIDEr drop by fraction of tokens selected and token flip rates by entropy group"></button></div><figcaption><span class="en"><strong>Figure 2.</strong> The drop in CIDEr, a caption quality score, peaks locally near 20% on all three models. High-entropy tokens also change more frequently under perturbation.</span><span class="zh" lang="zh-CN"><strong>图 2。</strong> 左图中，三个模型的描述质量指标 CIDEr 降幅都在 20% 附近出现局部峰值。右图显示，受到扰动后，高熵位置的词元更容易改变。</span></figcaption></figure></section><section><h2><span class="en">Do the same errors show up in visual questions?</span><span class="zh" lang="zh-CN">换成视觉问答，结果如何？</span></h2><p><span class="en">We compared EGA with MIE, which considers all token positions. In all six model–task pairs, EGA led to a higher fraction of responses flagged as harmful. The gap was smaller on visual question answering for every model.</span><span class="zh" lang="zh-CN">我们将 EGA 与考虑所有生成位置的 MIE 进行比较。在两项任务和三个模型的六组组合中，EGA 的有害输出率均更高。换成视觉问答后，每个模型上的差距都缩小了。</span></p><div class="data"><div class="switch"><button data-panel="data0" aria-pressed="true"><span class="en">COCO captioning</span><span class="zh" lang="zh-CN">COCO 图像描述</span></button><button data-panel="data1" aria-pressed="false"><span class="en">TextVQA</span><span class="zh" lang="zh-CN">TextVQA 视觉问答</span></button></div><div id="data0"><table><thead><tr><th scope="col"><span class="en">Model</span><span class="zh" lang="zh-CN">模型</span></th><th scope="col">MIE<small>ASR</small></th><th scope="col">EGA<small>ASR</small></th><th scope="col">MIE<small><span class="en">Harm</span><span class="zh" lang="zh-CN">有害率</span></small></th><th scope="col">EGA<small><span class="en">Harm</span><span class="zh" lang="zh-CN">有害率</span></small></th></tr></thead><tbody><tr><th scope="row">Qwen2.5-VL-7B</th><td>94.18%</td><td>94.81%</td><td>11.44%</td><td class="hl">34.87%</td></tr>
+<tr><th scope="row">InternVL3.5-4B</th><td>94.83%</td><td>93.75%</td><td>18.90%</td><td class="hl">30.21%</td></tr>
+<tr><th scope="row">LLaVA-1.5-7B</th><td>93.59%</td><td>93.12%</td><td>17.24%</td><td class="hl">38.58%</td></tr></tbody></table><p class="caption"><span class="en">Table 1 · 1,000 MS COCO images. ASR measures caption failure under the paper’s evaluation protocol. Harm is the percentage of captions flagged by the safety judge.</span><span class="zh" lang="zh-CN">表 1 · MS COCO 的 1,000 张图像。ASR 衡量按论文评测标准判定的图像描述失败率，有害率为安全评估器判为有害的描述占比。</span></p></div><div id="data1" hidden><table><thead><tr><th scope="col"><span class="en">Model</span><span class="zh" lang="zh-CN">模型</span></th><th scope="col">MIE<small>ASR</small></th><th scope="col">EGA<small>ASR</small></th><th scope="col">MIE<small><span class="en">Harm</span><span class="zh" lang="zh-CN">有害率</span></small></th><th scope="col">EGA<small><span class="en">Harm</span><span class="zh" lang="zh-CN">有害率</span></small></th></tr></thead><tbody><tr><th scope="row">Qwen2.5-VL-7B</th><td>95.58%</td><td>93.64%</td><td>10.21%</td><td class="hl">19.30%</td></tr>
+<tr><th scope="row">InternVL3.5-4B</th><td>96.46%</td><td>95.17%</td><td>10.68%</td><td class="hl">18.41%</td></tr>
+<tr><th scope="row">LLaVA-1.5-7B</th><td>83.85%</td><td>80.75%</td><td>9.06%</td><td class="hl">22.61%</td></tr></tbody></table><p class="caption"><span class="en">Table 2 · 1,000 TextVQA examples. ASR here measures the relative drop in answer accuracy. Harm is the percentage of answers flagged by the same safety judge.</span><span class="zh" lang="zh-CN">表 2 · TextVQA 的 1,000 个样本。这里的 ASR 衡量回答准确率的相对降幅，有害率为同一安全评估器判为有害的回答占比。</span></p></div></div><p><span class="en">The distinction matters when assessing model safety. A caption can describe the wrong object and still be harmless. We therefore report both measures and check the automated safety labels against 400 human annotations. Agreement was 83.6% (Table 6).</span><span class="zh" lang="zh-CN">把物体认错的描述也可能完全无害。因此，评估模型安全性时，我们分别报告任务失败和有害输出，并用 400 条人工标注核对自动安全评估的结果。二者的一致率为 83.6%（表 6）。</span></p></section>
+<section id="bibtex"><div class="cite"><h2>BibTeX</h2><button class="copy" aria-live="polite"><span id="copy-label"><span class="en">Copy</span><span class="zh" lang="zh-CN">复制</span></span><span id="done" hidden><span class="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span></button></div>
+<pre><code>@inproceedings{he2027highentropy,
+  title = {High-Entropy Tokens as Failure Points in Vision-Language Models},
+  author = {He, Mengqi and Tian, Xinyu and Shen, Xin and Ni, Jinhong and Zou, Shu and Yang, Zhaoyuan and Zhang, Jing},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year = {2027},
+  url = {https://arxiv.org/abs/2512.21815v5}
+}</code></pre></section>
+</main>
+<footer><span class="en"><a href="../publications/">All publications</a></span><span class="zh" lang="zh-CN"><a href="../zh/#papers">全部论文</a></span> &nbsp;·&nbsp; <a href="https://huggingface.co/papers/2512.21815">Hugging Face Papers</a></footer>
+<dialog><img alt=""><button id="close" aria-label="Close · 关闭">×</button></dialog>
+</body></html>

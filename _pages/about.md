@@ -20,7 +20,7 @@ My research focuses on adversarial machine learning, the safety and robustness o
 {% for paper in timeline -%}
   {% assign date_parts = paper.timeline_date | split: "-" -%}
   {% assign status = paper.timeline_status | default: paper.status -%}
-  <li>[{{ date_parts[1] }}/{{ date_parts[0] }}] One paper {% if status == "Accepted" %}is accepted to{% else %}is published in{% endif %} {{ paper.venue | escape }} {{ paper.year }}{% if paper.note %} ({{ paper.note | escape }}){% endif %}.</li>
+  <li>[{{ date_parts[1] }}/{{ date_parts[0] }}] One paper {% if status == "Accepted" %}is accepted to{% else %}is published in{% endif %} {{ paper.venue | escape }} {{ paper.year }}{% if paper.note %} ({{ paper.note | escape }}){% endif %}.{% if paper.project_url %} <a href="{{ paper.project_url | relative_url }}">Project</a>{% endif %}</li>
 {% endfor -%}
 </ul>
 
