@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transferable Attacks for Semantic Segmentation | ADC 2024</title>
+<meta name="description" content="How well do attacks on a source model transfer to another segmentation architecture? Compare source and target masks, accuracy drops and image quality."><link rel="canonical" href="https://u6630774.github.io/mengqi-he/adc/">
+<meta property="og:type" content="article"><meta property="og:title" content="Transferable Attacks for Semantic Segmentation">
+<meta property="og:description" content="How well do attacks on a source model transfer to another segmentation architecture? Compare source and target masks, accuracy drops and image quality."><meta property="og:url" content="https://u6630774.github.io/mengqi-he/adc/">
+<meta property="og:image" content="https://u6630774.github.io/mengqi-he/adc/results.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="650">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://u6630774.github.io/mengqi-he/adc/results.png">
+<meta name="citation_title" content="Transferable Attacks for Semantic Segmentation">
+<meta name="citation_author" content="Mengqi He">
+<meta name="citation_author" content="Jing Zhang">
+<meta name="citation_author" content="Xin Yu">
+<meta name="citation_publication_date" content="2024"><meta name="citation_doi" content="10.1007/978-981-96-1242-0_28">
+<meta name="citation_conference_title" content="Databases Theory and Applications">
+<meta name="citation_volume" content="15449">
+<meta name="citation_firstpage" content="372"><meta name="citation_lastpage" content="388">
+<script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
+<link rel="stylesheet" href="../research-assets/paper.css"><script defer src="../research-assets/paper.js"></script>
+<link rel="stylesheet" href="../research-assets/teaser.css">
+<script defer src="../research-assets/teaser.js"></script>
+<style>
+body{--tone:#006b89;--wash:#e6f6fa}
+.illustration{max-width:780px}.illustration .zoom img{width:100%}
+.data .switch button{min-height:39px}.data{overflow-x:auto}
+@media(max-width:480px){.switch button{font-size:13px;padding:6px 10px}.institutions span{white-space:normal}.authors span{font-size:16.5px}}
+</style></head><body class="adc">
+<header><button id="lang"><span class="en">中文</span><span class="zh" lang="zh-CN">English</span></button>
+<h1 lang="en">Transferable Attacks for Semantic Segmentation</h1><div class="venue">ADC 2024</div>
+<div class="authors"><span><a href="https://u6630774.github.io/mengqi-he/">Mengqi He</a><sup>1</sup>,</span>
+<span><a href="https://jingzhang617.github.io/">Jing Zhang</a><sup>1</sup>,</span>
+<span>Xin Yu<sup>2</sup></span></div>
+<div class="institutions"><span><sup>1</sup>The Australian National University</span><span><sup>2</sup>The University of Queensland</span></div>
+<nav aria-label="Paper resources">
+<a href="https://doi.org/10.1007/978-981-96-1242-0_28"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h6"/></svg><span class="en">Paper</span><span class="zh" lang="zh-CN">论文原文</span></a>
+<a href="#experiments"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/></svg><span class="en">Results</span><span class="zh" lang="zh-CN">实验结果</span></a>
+<a href="#bibtex"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H8Q6 3 6 6V9Q6 12 3 12Q6 12 6 15V18Q6 21 9 21M15 3H16Q18 3 18 6V9Q18 12 21 12Q18 12 18 15V18Q18 21 15 21"/></svg>BibTeX</a>
+</nav>
+</header>
+<main>
+<figure class="teaser">
+<button type="button" class="zoom" title="Enlarge · 放大"><picture id="teaser-figure" class="teaser-motion">
+  <source media="screen and (prefers-reduced-motion: no-preference)" srcset="teaser.gif" width="1440" height="936">
+  <img fetchpriority="high" src="teaser.webp" width="2216" height="1440" alt="Figure 1. Cityscapes examples with clean, PGD and DAG inputs and the masks produced by DeepLabv3 and DeepLabv3+.">
+</picture></button>
+<div class="teaser-tools">
+  <button type="button" aria-controls="teaser-figure" hidden>
+    <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="zh" lang="zh-CN">论文原图</span></span>
+    <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动图</span></span>
+  </button>
+  <a href="teaser.gif" download="adc-2024-teaser.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a>
+</div>
+<figcaption class="lead"><span class="en">Follow the pedestrians in this Cityscapes frame. With DAG, the source model assigns almost the entire scene to one class. <strong>The target still separates the pedestrians from the road.</strong></span><span class="zh" lang="zh-CN">看这张 Cityscapes 街景里的行人。加入 DAG 扰动后，源模型几乎把整个画面分成了同一类，<strong>目标模型却仍能区分行人和路面。</strong></span></figcaption></figure>
+<section><h2><span class="en">How do we measure transfer?</span><span class="zh" lang="zh-CN">怎样衡量攻击的迁移性？</span></h2>
+<p><span class="en">We create a perturbed image on one segmentation model and give that same image to a second model. We measure how far each model’s mean intersection over union (mIoU) falls relative to its own clean score.</span><span class="zh" lang="zh-CN">先在源模型上生成一张带扰动的图像，再把同一张图送入目标模型。对每个模型，我们都以它在干净图像上的平均交并比（mIoU）为基准，计算扰动后的相对降幅。</span></p><p><span class="en">The paper reports this drop as <strong>S<sub>r</sub> = 1 − mIoU<sub>adv</sub> / mIoU<sub>clean</sub></strong>. A large drop on the source alone tells us little about what happens on another architecture.</span><span class="zh" lang="zh-CN">论文将该降幅记为 <strong>S<sub>r</sub> = 1 − mIoU<sub>adv</sub> / mIoU<sub>clean</sub></strong>。源模型上的降幅再大，也不能直接推断另一种架构会受多大影响。</span></p></section>
+<section id="experiments">
+<h2><span class="en">Experimental results</span><span class="zh" lang="zh-CN">实验结果</span></h2>
+<figure class="cover">
+<button class="zoom" title="Enlarge · 放大"><img id="cover" loading="lazy" src="results.png" data-base="results" alt="Relative mIoU drop on the source and target. DAG 83.14% and 19.51%, PGD 87.53% and 45.68%, NI 88.55% and 66.50%." width="1200" height="650"></button>
+<div class="controls"><button id="motion"><span id="pause"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Still image</span><span class="zh" lang="zh-CN">静态图</span></span><span id="play" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动画</span></span></button>
+<a href="results.gif" download="adc-2024-results.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a></div>
+<figcaption class="lead"><span class="en">On Pascal VOC 2012, DAG and NI both reduced source mIoU by more than 80%. On DeepLabv3+ with ResNet-101, the drops were <strong>19.51% for DAG and 66.50% for NI</strong>.</span><span class="zh" lang="zh-CN">在 Pascal VOC 2012 上，DAG 和 NI 都让源模型的 mIoU 下降了八成以上。换到目标模型 DeepLabv3+（ResNet-101），<strong>DAG 的降幅为 19.51%，NI 则为 66.50%</strong>。</span></figcaption></figure></section>
+<section><h2><span class="en">What if we change the target?</span><span class="zh" lang="zh-CN">换一个目标模型，结论还成立吗？</span></h2>
+<p><span class="en">Keep DeepLabv3 with ResNet-50 as the source. Switch the target from a related ResNet model to FCN with VGG-16. NI still gives the largest target drop among the eight methods, but it falls from <strong>66.50% to 34.78%</strong>.</span><span class="zh" lang="zh-CN">固定源模型 DeepLabv3（ResNet-50），把目标从同样采用 ResNet 的模型换成 FCN（VGG-16）。在这八种方法中，NI 造成的目标模型降幅仍然最大，但数值从 <strong>66.50% 降到 34.78%</strong>。</span></p><div class="data"><div class="switch" role="group" aria-label="Compare · 对照"><button type="button" aria-controls="target-0" data-panel="target-0" aria-pressed="true"><span class="en">DeepLabv3+ · ResNet-101</span><span class="zh" lang="zh-CN">DeepLabv3+ · ResNet-101</span></button><button type="button" aria-controls="target-1" data-panel="target-1" aria-pressed="false"><span class="en">FCN · VGG-16</span><span class="zh" lang="zh-CN">FCN · VGG-16</span></button></div><div id="target-0"><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh" lang="zh-CN">方法</span></th><th scope="col">SSIM ↑</th><th scope="col"><span class="en">Source</span><span class="zh" lang="zh-CN">源模型</span></th><th scope="col"><span class="en">Target</span><span class="zh" lang="zh-CN">目标模型</span></th></tr></thead><tbody><tr><th scope="row">FGSM</th><td>0.5098</td><td>54.80%</td><td>34.10%</td></tr><tr><th scope="row">PGD</th><td>0.7814</td><td>87.53%</td><td>45.68%</td></tr><tr><th scope="row">SegPGD</th><td>0.7897</td><td>85.02%</td><td>27.36%</td></tr><tr><th scope="row">DAG</th><td>0.9340</td><td>83.14%</td><td>19.51%</td></tr><tr><th scope="row">NI</th><td>0.5912</td><td>88.55%</td><td class="hl">66.50%</td></tr><tr><th scope="row">DI</th><td>0.7793</td><td>87.37%</td><td>62.41%</td></tr><tr><th scope="row">TI</th><td>0.7808</td><td>86.75%</td><td>50.31%</td></tr><tr><th scope="row">IAA</th><td>0.9396</td><td>88.97%</td><td>13.02%</td></tr></tbody></table></div>
+<div id="target-1" hidden><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh" lang="zh-CN">方法</span></th><th scope="col">SSIM ↑</th><th scope="col"><span class="en">Source</span><span class="zh" lang="zh-CN">源模型</span></th><th scope="col"><span class="en">Target</span><span class="zh" lang="zh-CN">目标模型</span></th></tr></thead><tbody><tr><th scope="row">FGSM</th><td>0.5098</td><td>54.80%</td><td>28.90%</td></tr><tr><th scope="row">PGD</th><td>0.7814</td><td>87.53%</td><td>12.73%</td></tr><tr><th scope="row">SegPGD</th><td>0.7897</td><td>85.02%</td><td>7.40%</td></tr><tr><th scope="row">DAG</th><td>0.9340</td><td>83.14%</td><td>8.19%</td></tr><tr><th scope="row">NI</th><td>0.5912</td><td>88.55%</td><td class="hl">34.78%</td></tr><tr><th scope="row">DI</th><td>0.7793</td><td>87.37%</td><td>22.66%</td></tr><tr><th scope="row">TI</th><td>0.7808</td><td>86.75%</td><td>20.23%</td></tr><tr><th scope="row">IAA</th><td>0.9396</td><td>88.97%</td><td>13.60%</td></tr></tbody></table></div>
+</div><p class="caption"><span class="en">Table 1 · Pascal VOC 2012. The last two columns give relative mIoU drops. Higher SSIM means the perturbed image retains more of the original structure.</span><span class="zh" lang="zh-CN">表 1 · Pascal VOC 2012。最后两列均为 mIoU 相对降幅。结构相似性指数（SSIM）越高，说明扰动图像保留的原始结构越多。</span></p><p><span class="en">DAG preserves more image structure than NI (SSIM 0.9340 vs. 0.5912). Its transfer is weaker on both targets. The study links stronger transfer to more stable update directions and to transformations that reduce dependence on the source model.</span><span class="zh" lang="zh-CN">DAG 的结构相似性高于 NI（0.9340 对 0.5912），但在两个目标模型上的迁移效果都较弱。论文发现，稳定更新方向、通过图像变换降低对源模型的依赖，都有助于迁移。</span></p></section>
+<section><h2><span class="en">Do more iterations help?</span><span class="zh" lang="zh-CN">迭代次数越多越好吗？</span></h2>
+<figure class="illustration" style="max-width:650px"><button type="button" class="zoom" title="Enlarge · 放大"><img loading="lazy" src="iterations.webp" width="1941" height="1440" alt="Figure 6. SegPGD, TI and DAG over 30 iterations, measured by PSNR, SSIM, one minus mIoU and relative mIoU drop."></button><figcaption><span class="en">Figure 6 · In the lower-left panel, SegPGD levels off after about ten iterations. DAG continues to improve gradually. The upper panels track image quality over the same steps.</span><span class="zh" lang="zh-CN">图 6 · 左下角的曲线显示，SegPGD 在约十轮后趋于稳定，DAG 仍在缓慢提升。上排两幅图展示同一过程中图像质量的变化。</span></figcaption></figure></section>
+<section id="bibtex"><div class="cite"><h2>BibTeX</h2><button class="copy" aria-live="polite"><span id="copy-label"><span class="en">Copy</span><span class="zh" lang="zh-CN">复制</span></span><span id="done" hidden><span class="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span></button></div>
+<pre><code>@inproceedings{he2024adc,
+  author = {He, Mengqi and Zhang, Jing and Yu, Xin},
+  title = {Transferable Attacks for Semantic Segmentation},
+  booktitle = {Databases Theory and Applications},
+  series = {Lecture Notes in Computer Science},
+  volume = {15449},
+  pages = {372--388},
+  publisher = {Springer},
+  year = {2024},
+  doi = {10.1007/978-981-96-1242-0_28},
+  url = {https://doi.org/10.1007/978-981-96-1242-0_28}
+}</code></pre></section>
+</main>
+<footer><span class="en"><a href="../publications/">All publications</a></span><span class="zh" lang="zh-CN"><a href="../zh/#papers">全部论文</a></span> &nbsp;·&nbsp; <a href="https://doi.org/10.1007/978-981-96-1242-0_28">DOI</a></footer>
+<dialog><img alt=""><button id="close" aria-label="Close · 关闭">×</button></dialog>
+</body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weakly Supervised Semantic and Attentive Data Mixing Augmentation for Fine-Grained Visual Categorization | IEEE Access 2022</title>
+<meta name="description" content="SADMix selects informative patches for fine-grained classification. Explore the mixed image, class activation maps and accuracy on birds, cars and aircraft."><link rel="canonical" href="https://u6630774.github.io/mengqi-he/sadmix/">
+<meta property="og:type" content="article"><meta property="og:title" content="Weakly Supervised Semantic and Attentive Data Mixing Augmentation for Fine-Grained Visual Categorization">
+<meta property="og:description" content="SADMix selects informative patches for fine-grained classification. Explore the mixed image, class activation maps and accuracy on birds, cars and aircraft."><meta property="og:url" content="https://u6630774.github.io/mengqi-he/sadmix/">
+<meta property="og:image" content="https://u6630774.github.io/mengqi-he/sadmix/results.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="650">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://u6630774.github.io/mengqi-he/sadmix/results.png">
+<meta name="citation_title" content="Weakly Supervised Semantic and Attentive Data Mixing Augmentation for Fine-Grained Visual Categorization">
+<meta name="citation_author" content="Mengqi He">
+<meta name="citation_author" content="Qilong Cheng">
+<meta name="citation_author" content="Guanqiu Qi">
+<meta name="citation_publication_date" content="2022"><meta name="citation_doi" content="10.1109/ACCESS.2022.3163302">
+<meta name="citation_journal_title" content="IEEE Access">
+<meta name="citation_volume" content="10">
+<meta name="citation_firstpage" content="35814"><meta name="citation_lastpage" content="35823">
+<script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
+<link rel="stylesheet" href="../research-assets/paper.css"><script defer src="../research-assets/paper.js"></script>
+<link rel="stylesheet" href="../research-assets/teaser.css">
+<script defer src="../research-assets/teaser.js"></script>
+<style>
+body{--tone:#097059;--wash:#e5f6f0}
+.illustration{max-width:780px}.illustration .zoom img{width:100%}
+.data .switch button{min-height:39px}.data{overflow-x:auto}
+@media(max-width:480px){.switch button{font-size:13px;padding:6px 10px}.institutions span{white-space:normal}.authors span{font-size:16.5px}}
+</style></head><body class="sadmix">
+<header><button id="lang"><span class="en">中文</span><span class="zh" lang="zh-CN">English</span></button>
+<h1 lang="en">Weakly Supervised Semantic and Attentive Data Mixing Augmentation for Fine-Grained Visual Categorization</h1><div class="venue">IEEE Access 2022</div>
+<div class="authors"><span><a href="https://u6630774.github.io/mengqi-he/">Mengqi He</a><sup>1</sup>,</span>
+<span>Qilong Cheng<sup>2</sup>,</span>
+<span>Guanqiu Qi<sup>3</sup></span></div>
+<div class="institutions"><span><sup>1</sup>The Australian National University</span><span><sup>2</sup>University of Toronto</span><span><sup>3</sup>The State University of New York at Buffalo State</span></div>
+<nav aria-label="Paper resources">
+<a href="https://doi.org/10.1109/ACCESS.2022.3163302"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h6"/></svg><span class="en">Paper</span><span class="zh" lang="zh-CN">论文原文</span></a>
+<a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9745100"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg>PDF</a>
+<a href="#experiments"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/></svg><span class="en">Results</span><span class="zh" lang="zh-CN">实验结果</span></a>
+<a href="#bibtex"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H8Q6 3 6 6V9Q6 12 3 12Q6 12 6 15V18Q6 21 9 21M15 3H16Q18 3 18 6V9Q18 12 21 12Q18 12 18 15V18Q18 21 15 21"/></svg>BibTeX</a>
+</nav>
+</header>
+<main>
+<figure class="teaser">
+<button type="button" class="zoom" title="Enlarge · 放大"><picture id="teaser-figure" class="teaser-motion">
+  <source media="screen and (prefers-reduced-motion: no-preference)" srcset="teaser.gif" width="1440" height="720">
+  <img fetchpriority="high" src="teaser.webp" width="1307" height="718" alt="Figure 2. SADMix locates discriminative regions in two bird images and mixes the images and labels using class activation maps.">
+</picture></button>
+<div class="teaser-tools">
+  <button type="button" aria-controls="teaser-figure" hidden>
+    <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="zh" lang="zh-CN">论文原图</span></span>
+    <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动图</span></span>
+  </button>
+  <a href="teaser.gif" download="sadmix-2022-teaser.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a>
+</div>
+<figcaption class="lead"><span class="en">How much of the label should follow the hummingbird’s head? <strong>SADMix</strong> uses class activation maps to weigh the evidence in the inserted patch and the part of the original image that remains.</span><span class="zh" lang="zh-CN">把蜂鸟的头部贴进另一张鸟图，蜂鸟标签该占多大权重？<strong>SADMix</strong> 用类别激活图分别衡量贴入区域和原图保留区域对分类的贡献，据此混合标签。</span></figcaption></figure>
+<section><h2><span class="en">Which features help identify a bird?</span><span class="zh" lang="zh-CN">模型靠什么认出一只鸟？</span></h2>
+<p><span class="en">A randomly cropped patch might contain only background. SADMix uses convolutional activations to locate informative parts at several scales. It selects a region in each image, adjusts both boxes, then resizes the donor patch to fit the receiving image.</span><span class="zh" lang="zh-CN">随机裁下的图块可能只有背景。SADMix 根据卷积特征的激活值，在多个尺度上寻找有辨识度的部位。从两张图中各选一块区域，随机微调两个框，再将取出的图块缩放到另一张图的选区内。</span></p><p><span class="en">Look at the Shiny Cowbird in the middle row of the bird examples. The rightmost heatmap highlights both its head and its tail. Switch datasets to see which regions the classifiers rely on for cars and aircraft.</span><span class="zh" lang="zh-CN">看鸟类示例中间一行的 Shiny Cowbird。最右侧的热力图同时突出了头部和尾部。切换数据集，还能看到分类器识别汽车和飞机时关注的部位。</span></p><div class="data"><div class="switch" role="group" aria-label="Compare · 对照"><button type="button" aria-controls="cam-0" data-panel="cam-0" aria-pressed="true"><span class="en">Birds</span><span class="zh" lang="zh-CN">鸟类</span></button><button type="button" aria-controls="cam-1" data-panel="cam-1" aria-pressed="false"><span class="en">Cars</span><span class="zh" lang="zh-CN">汽车</span></button><button type="button" aria-controls="cam-2" data-panel="cam-2" aria-pressed="false"><span class="en">Aircraft</span><span class="zh" lang="zh-CN">飞机</span></button></div><div id="cam-0"><button type="button" class="zoom" title="Enlarge · 放大"><img loading="lazy" src="fig3.jpg" width="1231" height="707" alt="Figure 3. Class activation maps for CUB-200-2011 with CutOut, CutMix, MixUp, SnapMix and SADMix."></button><p class="caption"><span class="en">Figure 3 · CUB-200-2011. R marks a correct classification and W an incorrect one.</span><span class="zh" lang="zh-CN">图 3 · CUB-200-2011。R 表示分类正确，W 表示分类错误。</span></p></div>
+<div id="cam-1" hidden><button type="button" class="zoom" title="Enlarge · 放大"><img loading="lazy" src="fig4.jpg" width="1231" height="729" alt="Figure 4. Class activation maps for Stanford Cars with CutOut, CutMix, MixUp, SnapMix and SADMix."></button><p class="caption"><span class="en">Figure 4 · Stanford Cars. R marks a correct classification and W an incorrect one.</span><span class="zh" lang="zh-CN">图 4 · Stanford Cars。R 表示分类正确，W 表示分类错误。</span></p></div>
+<div id="cam-2" hidden><button type="button" class="zoom" title="Enlarge · 放大"><img loading="lazy" src="fig5.jpg" width="1244" height="721" alt="Figure 5. Class activation maps for FGVC-Aircraft with CutOut, CutMix, MixUp, SnapMix and SADMix."></button><p class="caption"><span class="en">Figure 5 · FGVC-Aircraft. R marks a correct classification and W an incorrect one.</span><span class="zh" lang="zh-CN">图 5 · FGVC-Aircraft。R 表示分类正确，W 表示分类错误。</span></p></div>
+</div></section>
+<section id="experiments">
+<h2><span class="en">Experimental results</span><span class="zh" lang="zh-CN">实验结果</span></h2>
+<figure class="cover">
+<button class="zoom" title="Enlarge · 放大"><img id="cover" loading="lazy" src="results.png" data-base="results" alt="Top-1 gains over the ResNet-50 baseline. SnapMix and SADMix improve by 2.26 and 2.74 points on birds, 1.26 and 1.39 on cars, and 1.73 and 2.06 on aircraft." width="1200" height="650"></button>
+<div class="controls"><button id="motion"><span id="pause"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Still image</span><span class="zh" lang="zh-CN">静态图</span></span><span id="play" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动画</span></span></button>
+<a href="results.gif" download="sadmix-2022-results.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a></div>
+<figcaption class="lead"><span class="en">With ResNet-50, the largest gain came on birds. SADMix brought top-1 accuracy from <strong>85.49% to 88.23%</strong>, a gain of 2.74 percentage points.</span><span class="zh" lang="zh-CN">使用 ResNet-50 时，鸟类数据集的提升最大。SADMix 将 Top-1 准确率从 <strong>85.49% 提高到 88.23%</strong>，提升了 2.74 个百分点。</span></figcaption></figure></section>
+<section><h2><span class="en">Does the gain depend on the backbone?</span><span class="zh" lang="zh-CN">换一个骨干网络，效果如何？</span></h2>
+<p><span class="en">SADMix has the highest average accuracy in all six comparisons shown here. On ResNet-50, its margin over SnapMix ranges from 0.13 percentage points on cars to 0.48 points on birds.</span><span class="zh" lang="zh-CN">在下列两个骨干网络、三个数据集的六组对比中，SADMix 的平均准确率都最高。使用 ResNet-50 时，相较 SnapMix 的提升在汽车上为 0.13 个百分点，在鸟类上为 0.48 个百分点。</span></p><div class="data"><div class="switch" role="group" aria-label="Compare · 对照"><button type="button" aria-controls="net-0" data-panel="net-0" aria-pressed="true"><span class="en">ResNet-50</span><span class="zh" lang="zh-CN">ResNet-50</span></button><button type="button" aria-controls="net-1" data-panel="net-1" aria-pressed="false"><span class="en">ResNet-34</span><span class="zh" lang="zh-CN">ResNet-34</span></button></div><div id="net-0"><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh" lang="zh-CN">方法</span></th><th scope="col"><span class="en">Birds</span><span class="zh" lang="zh-CN">鸟类</span></th><th scope="col"><span class="en">Cars</span><span class="zh" lang="zh-CN">汽车</span></th><th scope="col"><span class="en">Aircraft</span><span class="zh" lang="zh-CN">飞机</span></th></tr></thead><tbody><tr><th scope="row"><span class="en">Baseline</span><span class="zh" lang="zh-CN">基线</span></th><td>85.49%</td><td>93.04%</td><td>91.07%</td></tr><tr><th scope="row">CutOut</th><td>83.55%</td><td>93.76%</td><td>91.23%</td></tr><tr><th scope="row">MixUp</th><td>86.23%</td><td>93.96%</td><td>92.24%</td></tr><tr><th scope="row">CutMix</th><td>86.15%</td><td>94.18%</td><td>92.23%</td></tr><tr><th scope="row">SnapMix</th><td>87.75%</td><td>94.30%</td><td>92.80%</td></tr><tr><th scope="row">SADMix</th><td class="hl">88.23%</td><td class="hl">94.43%</td><td class="hl">93.13%</td></tr></tbody></table></div>
+<div id="net-1" hidden><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh" lang="zh-CN">方法</span></th><th scope="col"><span class="en">Birds</span><span class="zh" lang="zh-CN">鸟类</span></th><th scope="col"><span class="en">Cars</span><span class="zh" lang="zh-CN">汽车</span></th><th scope="col"><span class="en">Aircraft</span><span class="zh" lang="zh-CN">飞机</span></th></tr></thead><tbody><tr><th scope="row"><span class="en">Baseline</span><span class="zh" lang="zh-CN">基线</span></th><td>84.98%</td><td>92.02%</td><td>89.92%</td></tr><tr><th scope="row">CutOut</th><td>83.36%</td><td>92.84%</td><td>89.90%</td></tr><tr><th scope="row">MixUp</th><td>85.22%</td><td>93.28%</td><td>91.02%</td></tr><tr><th scope="row">CutMix</th><td>85.69%</td><td>93.61%</td><td>91.26%</td></tr><tr><th scope="row">SnapMix</th><td>87.06%</td><td>93.95%</td><td>92.36%</td></tr><tr><th scope="row">SADMix</th><td class="hl">87.37%</td><td class="hl">94.08%</td><td class="hl">92.92%</td></tr></tbody></table></div>
+</div><p class="caption"><span class="en">Table 2 · Mean top-1 accuracy over the final ten epochs on CUB-200-2011, Stanford Cars and FGVC-Aircraft. These runs use the standard backbone without the mid-level branch.</span><span class="zh" lang="zh-CN">表 2 · CUB-200-2011、Stanford Cars 和 FGVC-Aircraft 上最后十轮的平均 Top-1 准确率。这里使用标准骨干网络，未加入中层特征分支。</span></p></section>
+<section id="bibtex"><div class="cite"><h2>BibTeX</h2><button class="copy" aria-live="polite"><span id="copy-label"><span class="en">Copy</span><span class="zh" lang="zh-CN">复制</span></span><span id="done" hidden><span class="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span></button></div>
+<pre><code>@article{he2022sadmix,
+  author = {He, Mengqi and Cheng, Qilong and Qi, Guanqiu},
+  title = {Weakly Supervised Semantic and Attentive Data Mixing Augmentation for Fine-Grained Visual Categorization},
+  journal = {IEEE Access},
+  volume = {10},
+  pages = {35814--35823},
+  year = {2022},
+  doi = {10.1109/ACCESS.2022.3163302},
+  url = {https://doi.org/10.1109/ACCESS.2022.3163302}
+}</code></pre></section>
+</main>
+<footer><span class="en"><a href="../publications/">All publications</a></span><span class="zh" lang="zh-CN"><a href="../zh/#papers">全部论文</a></span> &nbsp;·&nbsp; <a href="https://doi.org/10.1109/ACCESS.2022.3163302">DOI</a><br><span class="en">Figures from He, Cheng and Qi (2022). Figure 2 adapted for animation.</span><span class="zh" lang="zh-CN">图片取自 He、Cheng 和 Qi（2022），动图改编自图 2。</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+<dialog><img alt=""><button id="close" aria-label="Close · 关闭">×</button></dialog>
+</body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Physical Attack for Segmentation-Based Visual Foundation Models | IJCNN 2025</title>
+<meta name="description" content="Printed patches change how CLIPSeg, SEEM and SAM segment road signs. Compare real photographs and a controlled Cityscapes evaluation."><link rel="canonical" href="https://u6630774.github.io/mengqi-he/ijcnn/">
+<meta property="og:type" content="article"><meta property="og:title" content="A Physical Attack for Segmentation-Based Visual Foundation Models">
+<meta property="og:description" content="Printed patches change how CLIPSeg, SEEM and SAM segment road signs. Compare real photographs and a controlled Cityscapes evaluation."><meta property="og:url" content="https://u6630774.github.io/mengqi-he/ijcnn/">
+<meta property="og:image" content="https://u6630774.github.io/mengqi-he/ijcnn/results.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="650">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://u6630774.github.io/mengqi-he/ijcnn/results.png">
+<meta name="citation_title" content="A Physical Attack for Segmentation-Based Visual Foundation Models">
+<meta name="citation_author" content="Mengqi He">
+<meta name="citation_author" content="Jinhong Ni">
+<meta name="citation_author" content="Zhaoyuan Yang">
+<meta name="citation_author" content="Yiwei Fu">
+<meta name="citation_author" content="John Karigiannis">
+<meta name="citation_author" content="Jing Zhang">
+<meta name="citation_publication_date" content="2025"><meta name="citation_doi" content="10.1109/IJCNN64981.2025.11228187">
+<meta name="citation_conference_title" content="2025 International Joint Conference on Neural Networks (IJCNN)">
+<meta name="citation_firstpage" content="1"><meta name="citation_lastpage" content="9">
+<script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
+<link rel="stylesheet" href="../research-assets/paper.css"><script defer src="../research-assets/paper.js"></script>
+<link rel="stylesheet" href="../research-assets/teaser.css">
+<script defer src="../research-assets/teaser.js"></script>
+<style>
+body{--tone:#a84d17;--wash:#fff0e6}
+.illustration{max-width:780px}.illustration .zoom img{width:100%}
+.data .switch button{min-height:39px}.data{overflow-x:auto}
+@media(max-width:480px){.switch button{font-size:13px;padding:6px 10px}.institutions span{white-space:normal}.authors span{font-size:16.5px}}
+</style></head><body class="ijcnn">
+<header><button id="lang"><span class="en">中文</span><span class="zh" lang="zh-CN">English</span></button>
+<h1 lang="en">A Physical Attack for Segmentation-Based Visual Foundation Models</h1><div class="venue">IJCNN 2025</div>
+<div class="authors"><span><a href="https://u6630774.github.io/mengqi-he/">Mengqi He</a><sup>1</sup>,</span>
+<span>Jinhong Ni<sup>1</sup>,</span>
+<span>Zhaoyuan Yang<sup>2</sup>,</span>
+<span>Yiwei Fu<sup>2</sup>,</span>
+<span>John Karigiannis<sup>3</sup>,</span>
+<span><a href="https://jingzhang617.github.io/">Jing Zhang</a><sup>1</sup></span></div>
+<div class="institutions"><span><sup>1</sup>The Australian National University</span><span><sup>2</sup>GE Research</span><span><sup>3</sup>GE Vernova Advanced Research</span></div>
+<nav aria-label="Paper resources">
+<a href="https://doi.org/10.1109/IJCNN64981.2025.11228187"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h6"/></svg><span class="en">Paper</span><span class="zh" lang="zh-CN">论文原文</span></a>
+<a href="#experiments"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/></svg><span class="en">Results</span><span class="zh" lang="zh-CN">实验结果</span></a>
+<a href="#bibtex"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H8Q6 3 6 6V9Q6 12 3 12Q6 12 6 15V18Q6 21 9 21M15 3H16Q18 3 18 6V9Q18 12 21 12Q18 12 18 15V18Q18 21 15 21"/></svg>BibTeX</a>
+</nav>
+</header>
+<main>
+<figure class="teaser">
+<button type="button" class="zoom" title="Enlarge · 放大"><picture id="teaser-figure" class="teaser-motion">
+  <source media="screen and (prefers-reduced-motion: no-preference)" srcset="teaser.gif" width="1440" height="680">
+  <img fetchpriority="high" src="teaser.webp" width="2520" height="1620" alt="Figure 4. Road signs and predicted masks before and after introducing a separate printed patch for each model.">
+</picture></button>
+<div class="teaser-tools">
+  <button type="button" aria-controls="teaser-figure" hidden>
+    <span class="teaser-option" data-still><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Original figure</span><span class="zh" lang="zh-CN">论文原图</span></span>
+    <span class="teaser-option" data-play hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动图</span></span>
+  </button>
+  <a href="teaser.gif" download="ijcnn-2025-teaser.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a>
+</div>
+<figcaption class="lead"><span class="en">Watch the signs on the left. In these photographs, <strong>CLIPSeg and SEEM mark the patch</strong> in the lower right. SAM returns an almost empty mask. Each model has its own printed patch.</span><span class="zh" lang="zh-CN">留意左侧的路牌。在这组实拍中，<strong>CLIPSeg 和 SEEM 都把右下角的贴片标成了路牌</strong>，SAM 的掩码几乎为空。三个模型分别使用各自的打印贴片。</span></figcaption></figure>
+<section><h2><span class="en">From a digital patch to a printed one</span><span class="zh" lang="zh-CN">从数字贴片到实物拍摄</span></h2>
+<p><span class="en">A patch printed on paper can end up far from the sign a model is asked to segment. Even a small change to the prompt can change the mask. How much of the effect survives both changes?</span><span class="zh" lang="zh-CN">打印出来的贴片可能离路牌很远。即使贴片位置固定，提示框稍有移动也会改变分割结果。两个条件同时变化时，贴片还会影响预测吗？</span></p><figure class="illustration"><button type="button" class="zoom" title="Enlarge · 放大"><img loading="lazy" src="pipeline.webp" width="1918" height="1035" alt="Figure 2. A digital patch is studied on a frozen vision model and then printed and photographed in a scene."></button><figcaption><span class="en">Figure 2 · The top row shows the digital setup. The bottom row compares the predicted masks after a camera captures the printed patch and the clean scene.</span><span class="zh" lang="zh-CN">图 2 · 上排是数字实验。下排展示实拍流程，并对比场景中有无打印贴片时的预测结果。</span></figcaption></figure><p><span class="en">We measure how much the image encoder’s features change. We also exclude the covered pixels from the segmentation loss, so the model has to change its predictions elsewhere in the image for that loss to increase.</span><span class="zh" lang="zh-CN">我们衡量图像编码器的特征变化，并在计算分割损失时排除贴片遮挡的像素。这样，只有画面其他区域的预测发生变化，才会影响这部分损失。</span></p></section>
+<section id="experiments">
+<h2><span class="en">Experimental results</span><span class="zh" lang="zh-CN">实验结果</span></h2>
+<figure class="cover">
+<button class="zoom" title="Enlarge · 放大"><img id="cover" loading="lazy" src="results.png" data-base="results" alt="Cityscapes, Dynamic All. RWAE and our patch yield mIoU of 0.1082 and 0.0386 on CLIPSeg, and 0.1451 and 0.0872 on SEEM." width="1200" height="650"></button>
+<div class="controls"><button id="motion"><span id="pause"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg><span class="en">Still image</span><span class="zh" lang="zh-CN">静态图</span></span><span id="play" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span class="en">Play animation</span><span class="zh" lang="zh-CN">播放动画</span></span></button>
+<a href="results.gif" download="ijcnn-2025-results.gif"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg><span class="en">Download GIF</span><span class="zh" lang="zh-CN">下载 GIF</span></a></div>
+<figcaption class="lead"><span class="en">The photographs show one scene. In a separate <strong>digital evaluation on Cityscapes</strong>, our patch reduced CLIPSeg’s mIoU to 0.0386 when both the prompt and patch varied. RWAE reached 0.1082 under the same conditions.</span><span class="zh" lang="zh-CN">上方实拍展示了一个场景。另在 <strong>Cityscapes 数字评测</strong>中，当提示与贴片同时变化时，我们的方法使 CLIPSeg 的 mIoU 降至 0.0386，RWAE 在相同条件下为 0.1082。</span></figcaption></figure></section>
+<section><h2><span class="en">What changes when the prompt moves?</span><span class="zh" lang="zh-CN">改变提示和贴片位置会怎样？</span></h2>
+<p><span class="en">Switch between the three conditions in Table I. A lower mean intersection over union (mIoU) means the prediction overlaps less with the reference mask.</span><span class="zh" lang="zh-CN">切换表 I 的三种实验条件。平均交并比（mIoU）越低，预测掩码与参考掩码的重叠越少。</span></p><div class="data"><div class="switch" role="group" aria-label="Compare · 对照"><button type="button" aria-controls="setup-0" data-panel="setup-0" aria-pressed="true"><span class="en">Both vary</span><span class="zh" lang="zh-CN">同时变化</span></button><button type="button" aria-controls="setup-1" data-panel="setup-1" aria-pressed="false"><span class="en">Dynamic patch</span><span class="zh" lang="zh-CN">移动贴片</span></button><button type="button" aria-controls="setup-2" data-panel="setup-2" aria-pressed="false"><span class="en">Dynamic prompt</span><span class="zh" lang="zh-CN">改变提示</span></button></div><div id="setup-0"><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh" lang="zh-CN">方法</span></th><th scope="col">CLIPSeg ↓</th><th scope="col">SEEM ↓</th></tr></thead><tbody><tr><th scope="row">AdvPatch</th><td>0.1205</td><td>0.1813</td></tr><tr><th scope="row">GPatch</th><td>0.1140</td><td>0.1691</td></tr><tr><th scope="row">RWAE</th><td>0.1082</td><td>0.1451</td></tr><tr><th scope="row">PatchFool</th><td>0.2279</td><td>0.3485</td></tr><tr><th scope="row"><span class="en">Ours</span><span class="zh" lang="zh-CN">本文方法</span></th><td class="hl">0.0386</td><td class="hl">0.0872</td></tr></tbody></table></div>
+<div id="setup-1" hidden><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh" lang="zh-CN">方法</span></th><th scope="col">CLIPSeg ↓</th><th scope="col">SEEM ↓</th></tr></thead><tbody><tr><th scope="row">AdvPatch</th><td>0.0652</td><td>0.1062</td></tr><tr><th scope="row">GPatch</th><td>0.0612</td><td>0.1003</td></tr><tr><th scope="row">RWAE</th><td>0.0544</td><td>0.0954</td></tr><tr><th scope="row">PatchFool</th><td>0.1806</td><td>0.3025</td></tr><tr><th scope="row"><span class="en">Ours</span><span class="zh" lang="zh-CN">本文方法</span></th><td class="hl">0.0319</td><td class="hl">0.0722</td></tr></tbody></table></div>
+<div id="setup-2" hidden><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh" lang="zh-CN">方法</span></th><th scope="col">CLIPSeg ↓</th><th scope="col">SEEM ↓</th></tr></thead><tbody><tr><th scope="row">AdvPatch</th><td>0.0800</td><td>0.1342</td></tr><tr><th scope="row">GPatch</th><td>0.0779</td><td>0.1293</td></tr><tr><th scope="row">RWAE</th><td>0.0877</td><td>0.1416</td></tr><tr><th scope="row">PatchFool</th><td>0.0746</td><td>0.1246</td></tr><tr><th scope="row"><span class="en">Ours</span><span class="zh" lang="zh-CN">本文方法</span></th><td class="hl">0.0186</td><td class="hl">0.0464</td></tr></tbody></table></div>
+</div><p class="caption"><span class="en">Table I · Digital evaluation on 500 Cityscapes validation images. In the first tab both conditions vary. The other two isolate changes to the patch or the prompt.</span><span class="zh" lang="zh-CN">表 I · 在 Cityscapes 验证集的 500 张图像上进行数字评测。第一项同时改变两个条件，后两项分别只改变贴片或提示。</span></p><p><span class="en">For SEEM, changing only the prompt gives an mIoU of 0.0464 with our patch. Moving the patch as well raises it to 0.0872. The mask recovers some overlap, though it still falls below the 0.1451 measured with RWAE.</span><span class="zh" lang="zh-CN">以 SEEM 为例，只改提示时，我们方法对应的 mIoU 为 0.0464。贴片位置也变化时，mIoU 回升至 0.0872，掩码恢复了部分重叠，仍低于 RWAE 的 0.1451。</span></p></section>
+<section id="bibtex"><div class="cite"><h2>BibTeX</h2><button class="copy" aria-live="polite"><span id="copy-label"><span class="en">Copy</span><span class="zh" lang="zh-CN">复制</span></span><span id="done" hidden><span class="en">Copied</span><span class="zh" lang="zh-CN">已复制</span></span></button></div>
+<pre><code>@inproceedings{he2025ijcnn,
+  author = {He, Mengqi and Ni, Jinhong and Yang, Zhaoyuan and Fu, Yiwei and Karigiannis, John and Zhang, Jing},
+  title = {A Physical Attack for Segmentation-Based Visual Foundation Models},
+  booktitle = {2025 International Joint Conference on Neural Networks (IJCNN)},
+  pages = {1--9},
+  year = {2025},
+  doi = {10.1109/IJCNN64981.2025.11228187},
+  url = {https://doi.org/10.1109/IJCNN64981.2025.11228187}
+}</code></pre></section>
+</main>
+<footer><span class="en"><a href="../publications/">All publications</a></span><span class="zh" lang="zh-CN"><a href="../zh/#papers">全部论文</a></span> &nbsp;·&nbsp; <a href="https://doi.org/10.1109/IJCNN64981.2025.11228187">DOI</a></footer>
+<dialog><img alt=""><button id="close" aria-label="Close · 关闭">×</button></dialog>
+</body></html>
