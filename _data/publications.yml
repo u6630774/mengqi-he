@@ -86,6 +86,7 @@
   - Peter Tu
   - Jing Zhang
   url: https://openaccess.thecvf.com/content/CVPR2026/html/Tian_All_Roads_Lead_to_Rome_Incentivizing_Divergent_Thinking_in_Vision-Language_CVPR_2026_paper.html
+  project_url: https://xytian1008.github.io/MUPO/
   source: Proceedings
   role: co
   note: Highlight
@@ -105,6 +106,7 @@
   - Peter Tu
   - Jing Zhang
   url: https://openreview.net/forum?id=XpL5eqjCjF
+  project_url: https://xytian1008.github.io/VAPO/
   source: OpenReview
   role: co
 - title: A Physical Attack for Segmentation-Based Visual Foundation Models
@@ -135,6 +137,7 @@
   - Mengqi He
   - Jing Zhang
   url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/530eb593743559fa3c926a1fc1f520e9-Abstract-Conference.html
+  project_url: https://xytian1008.github.io/SAS/
   source: Proceedings
   role: co
 - title: Transferable Attacks for Semantic Segmentation
