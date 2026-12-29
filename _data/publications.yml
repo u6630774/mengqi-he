@@ -36,6 +36,8 @@
   project_url: /ega/
   source: Preprint
   role: first
+  note: Oral
+  note_url: https://wacv.thecvf.com/virtual/2027/oral/4874
   status_url: https://wacv.thecvf.com/Conferences/2027/AcceptedPapers
   figure: /assets/token-alignment.webp
 - title: 'Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization'
